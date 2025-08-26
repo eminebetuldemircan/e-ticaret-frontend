@@ -1,10 +1,10 @@
 import React from 'react';
-import { FaChevronLeft, FaShoppingBag, FaExchangeAlt, FaBoxOpen, FaHeadset, FaShieldAlt, FaClock, FaShippingFast } from 'react-icons/fa';
+import { FaChevronLeft, FaShoppingBag, FaLock, FaShieldAlt, FaUserShield, FaDatabase } from 'react-icons/fa';
 import { Link } from 'react-router-dom';
 
-const ReturnPolicy = () => {
+const PrivacyPolicy = () => {
   return (
-    <div className="return-policy-page">
+    <div className="privacy-policy-page">
       {/* Hero Section */}
       <section className="hero-section">
         <div className="container">
@@ -21,10 +21,10 @@ const ReturnPolicy = () => {
 
           <div className="hero-content">
             <div className="hero-icon">
-              <FaExchangeAlt />
+              <FaLock />
             </div>
-            <h1>İade ve Değişim Politikası</h1>
-            <p className="subtitle">Müşteri memnuniyeti bizim önceliğimizdir</p>
+            <h1>Gizlilik Politikası</h1>
+            <p className="subtitle">Kişisel verilerinizin güvenliği bizim için önemlidir</p>
           </div>
         </div>
       </section>
@@ -36,26 +36,26 @@ const ReturnPolicy = () => {
           <div className="policy-highlights">
             <div className="highlight-card">
               <div className="highlight-icon">
-                <FaClock />
-              </div>
-              <h3>14 Gün İade</h3>
-              <p>Alışverişinizden sonra 14 gün içinde iade edebilirsiniz</p>
-            </div>
-
-            <div className="highlight-card">
-              <div className="highlight-icon">
                 <FaShieldAlt />
               </div>
-              <h3>Kolay Süreç</h3>
-              <p>Basit ve hızlı iade/değişim işlemleri</p>
+              <h3>Veri Güvenliği</h3>
+              <p>Verileriniz 256 bit SSL şifreleme ile korunmaktadır</p>
             </div>
 
             <div className="highlight-card">
               <div className="highlight-icon">
-                <FaShippingFast />
+                <FaUserShield />
               </div>
-              <h3>Ücretsiz Değişim</h3>
-              <p>Değişimlerde kargo ücreti bizden</p>
+              <h3>Şeffaflık</h3>
+              <p>Verilerinizin nasıl kullanıldığını açıkça belirtiyoruz</p>
+            </div>
+
+            <div className="highlight-card">
+              <div className="highlight-icon">
+                <FaDatabase />
+              </div>
+              <h3>Kontrol</h3>
+              <p>Verileriniz üzerinde tam kontrol hakkınız vardır</p>
             </div>
           </div>
 
@@ -64,27 +64,28 @@ const ReturnPolicy = () => {
             <div className="policy-card">
               <div className="card-header">
                 <div className="card-icon">
-                  <FaBoxOpen />
+                  <FaLock />
                 </div>
-                <h2>İade Koşulları</h2>
+                <h2>Veri Toplama</h2>
               </div>
               <div className="card-body">
+                <p>ModernMağaza olarak, hizmetlerimizi sunabilmek ve iyileştirebilmek için belirli kişisel verileri topluyoruz:</p>
                 <ul>
                   <li>
                     <span className="bullet"></span>
-                    <span>Ürünlerin iadesi için <strong>14 gün</strong> süreniz bulunmaktadır</span>
+                    <span><strong>Kimlik bilgileri:</strong> Ad, soyad, e-posta, telefon numarası</span>
                   </li>
                   <li>
                     <span className="bullet"></span>
-                    <span>Ürünün orijinal ambalajında ve kullanılmamış olması gerekmektedir</span>
+                    <span><strong>Ödeme bilgileri:</strong> Kredi kartı bilgileri (şifrelenmiş olarak)</span>
                   </li>
                   <li>
                     <span className="bullet"></span>
-                    <span>İade kargo ücreti müşteriye aittir</span>
+                    <span><strong>Kullanım verileri:</strong> IP adresi, tarayıcı bilgisi, cihaz bilgisi</span>
                   </li>
                   <li>
                     <span className="bullet"></span>
-                    <span>İadeler <strong>7 iş günü</strong> içinde incelenir ve onaylandığında ödeme iade edilir</span>
+                    <span><strong>Alışveriş geçmişi:</strong> Siparişler, favori ürünler, görüntülenen ürünler</span>
                   </li>
                 </ul>
               </div>
@@ -93,44 +94,100 @@ const ReturnPolicy = () => {
             <div className="policy-card">
               <div className="card-header">
                 <div className="card-icon">
-                  <FaExchangeAlt />
+                  <FaShieldAlt />
                 </div>
-                <h2>Değişim Koşulları</h2>
+                <h2>Veri Kullanımı</h2>
               </div>
               <div className="card-body">
+                <p>Topladığımız verileri aşağıdaki amaçlarla kullanıyoruz:</p>
                 <ul>
                   <li>
                     <span className="bullet"></span>
-                    <span>Değişimler için <strong>14 gün</strong> süreniz bulunmaktadır</span>
+                    <span>Siparişlerinizi tamamlamak ve müşteri hizmetleri sunmak</span>
                   </li>
                   <li>
                     <span className="bullet"></span>
-                    <span>Aynı ürünün farklı beden/renk seçeneği ile değişimi yapılabilir</span>
+                    <span>Web sitemizi ve hizmetlerimizi iyileştirmek</span>
                   </li>
                   <li>
                     <span className="bullet"></span>
-                    <span>Değişim kargo ücreti mağazaya aittir</span>
+                    <span>Size kişiselleştirilmiş öneriler sunmak</span>
                   </li>
                   <li>
                     <span className="bullet"></span>
-                    <span>Stokta olmayan ürünler için iade yapılabilir</span>
+                    <span>Yasal yükümlülüklerimizi yerine getirmek</span>
+                  </li>
+                  <li>
+                    <span className="bullet"></span>
+                    <span>Güvenlik amacıyla dolandırıcılık tespiti yapmak</span>
                   </li>
                 </ul>
               </div>
             </div>
-          </div>
 
-          {/* CTA Section */}
-          <div className="cta-section">
-            <div className="cta-content">
-              <div className="cta-icon">
-                <FaHeadset />
+            <div className="policy-card">
+              <div className="card-header">
+                <div className="card-icon">
+                  <FaUserShield />
+                </div>
+                <h2>Veri Paylaşımı</h2>
               </div>
-              <h3>Yardıma mı ihtiyacınız var?</h3>
-              <p>7/24 müşteri hizmetlerimiz size yardımcı olmaktan mutluluk duyar</p>
-              <div className="cta-buttons">
-                <Link to="/contact" className="btn-primary">İletişime Geç</Link>
-                <Link to="/account/returns" className="btn-secondary">İade Talep Oluştur</Link>
+              <div className="card-body">
+                <p>Kişisel verileriniz sadece aşağıdaki durumlarda üçüncü taraflarla paylaşılır:</p>
+                <ul>
+                  <li>
+                    <span className="bullet"></span>
+                    <span><strong>Kargo firmaları:</strong> Siparişlerinizin teslimi için</span>
+                  </li>
+                  <li>
+                    <span className="bullet"></span>
+                    <span><strong>Ödeme sağlayıcılar:</strong> Ödeme işlemlerinin gerçekleştirilmesi için</span>
+                  </li>
+                  <li>
+                    <span className="bullet"></span>
+                    <span><strong>Yasal zorunluluklar:</strong> Mahkeme kararı veya yasal gereklilik durumunda</span>
+                  </li>
+                  <li>
+                    <span className="bullet"></span>
+                    <span><strong>Hizmet sağlayıcılar:</strong> Analiz ve pazarlama amaçlı (anonim olarak)</span>
+                  </li>
+                </ul>
+                <p className="note">Verileriniz asla reklam verenlerle veya üçüncü taraflarla satılmaz.</p>
+              </div>
+            </div>
+
+            <div className="policy-card">
+              <div className="card-header">
+                <div className="card-icon">
+                  <FaDatabase />
+                </div>
+                <h2>Haklarınız</h2>
+              </div>
+              <div className="card-body">
+                <p>KVKK kapsamında aşağıdaki haklara sahipsiniz:</p>
+                <ul>
+                  <li>
+                    <span className="bullet"></span>
+                    <span>Kişisel verilerinizin işlenip işlenmediğini öğrenme</span>
+                  </li>
+                  <li>
+                    <span className="bullet"></span>
+                    <span>Verilerinizin eksik veya yanlış işlenmiş olması durumunda düzeltilmesini isteme</span>
+                  </li>
+                  <li>
+                    <span className="bullet"></span>
+                    <span>Verilerinizin silinmesini veya yok edilmesini isteme</span>
+                  </li>
+                  <li>
+                    <span className="bullet"></span>
+                    <span>İşlenen verilerinizin aktarıldığı üçüncü kişilere bildirilmesini isteme</span>
+                  </li>
+                  <li>
+                    <span className="bullet"></span>
+                    <span>Otomatik sistemler tarafından analiz edilmesine itiraz etme</span>
+                  </li>
+                </ul>
+                <p>Bu haklarınızı kullanmak için <Link to="/iletisim">iletişim formunu</Link> doldurabilir veya <a href="mailto:kvk@modernmagaza.com">kvk@modernmagaza.com</a> adresine e-posta gönderebilirsiniz.</p>
               </div>
             </div>
           </div>
@@ -139,7 +196,7 @@ const ReturnPolicy = () => {
 
       {/* CSS Styles */}
       <style jsx>{`
-        .return-policy-page {
+        .privacy-policy-page {
           font-family: 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
           color: #333;
           line-height: 1.6;
@@ -153,7 +210,7 @@ const ReturnPolicy = () => {
         
         /* Hero Section */
         .hero-section {
-          background: linear-gradient(135deg, #ff7e5f 0%, #feb47b 100%);
+          background: linear-gradient(135deg, #4F46E5 0%, #7C3AED 100%);
           color: white;
           padding: 30px 0 80px;
           position: relative;
@@ -283,7 +340,7 @@ const ReturnPolicy = () => {
           display: flex;
           align-items: center;
           justify-content: center;
-          background: linear-gradient(135deg, #ff7e5f 0%, #feb47b 100%);
+          background: linear-gradient(135deg, #4F46E5 0%, #7C3AED 100%);
           color: white;
           border-radius: 50%;
           font-size: 24px;
@@ -330,7 +387,7 @@ const ReturnPolicy = () => {
           display: flex;
           align-items: center;
           padding: 25px;
-          background: linear-gradient(135deg, #ff7e5f 0%, #feb47b 100%);
+          background: linear-gradient(135deg, #4F46E5 0%, #7C3AED 100%);
           color: white;
         }
         
@@ -356,10 +413,16 @@ const ReturnPolicy = () => {
           padding: 25px;
         }
         
+        .card-body p {
+          margin-top: 0;
+          margin-bottom: 20px;
+          color: #555;
+        }
+        
         .card-body ul {
           list-style: none;
           padding: 0;
-          margin: 0;
+          margin: 0 0 20px;
         }
         
         .card-body li {
@@ -375,117 +438,25 @@ const ReturnPolicy = () => {
           top: 8px;
           width: 12px;
           height: 12px;
-          background: linear-gradient(135deg, #ff7e5f 0%, #feb47b 100%);
+          background: linear-gradient(135deg, #4F46E5 0%, #7C3AED 100%);
           border-radius: 50%;
         }
         
-        /* CTA Section */
-        .cta-section {
-          margin: 80px 0;
+        .note {
+          background: #f8f9ff;
+          padding: 15px;
+          border-radius: 8px;
+          border-left: 4px solid #4F46E5;
         }
         
-        .cta-content {
-          background: linear-gradient(135deg, #6B73FF 0%, #000DFF 100%);
-          color: white;
-          padding: 50px;
-          border-radius: 12px;
-          text-align: center;
-          position: relative;
-          overflow: hidden;
-        }
-        
-        .cta-content::before {
-          content: '';
-          position: absolute;
-          top: -50px;
-          right: -50px;
-          width: 150px;
-          height: 150px;
-          background: rgba(255, 255, 255, 0.1);
-          border-radius: 50%;
-        }
-        
-        .cta-content::after {
-          content: '';
-          position: absolute;
-          bottom: -80px;
-          left: -80px;
-          width: 200px;
-          height: 200px;
-          background: rgba(255, 255, 255, 0.1);
-          border-radius: 50%;
-        }
-        
-        .cta-icon {
-          display: inline-flex;
-          justify-content: center;
-          align-items: center;
-          width: 70px;
-          height: 70px;
-          background: rgba(255, 255, 255, 0.2);
-          border-radius: 50%;
-          margin-bottom: 20px;
-          font-size: 24px;
-          position: relative;
-          z-index: 2;
-        }
-        
-        .cta-content h3 {
-          font-size: 28px;
-          margin-bottom: 10px;
-          position: relative;
-          z-index: 2;
-        }
-        
-        .cta-content p {
-          font-size: 18px;
-          opacity: 0.9;
-          max-width: 600px;
-          margin: 0 auto 25px;
-          position: relative;
-          z-index: 2;
-        }
-        
-        .cta-buttons {
-          display: flex;
-          justify-content: center;
-          gap: 15px;
-          position: relative;
-          z-index: 2;
-        }
-        
-        .btn-primary {
-          display: inline-block;
-          padding: 12px 30px;
-          background: white;
-          color: #6B73FF;
-          border-radius: 50px;
-          font-weight: 600;
+        .card-body a {
+          color: #4F46E5;
           text-decoration: none;
-          transition: all 0.3s ease;
+          font-weight: 500;
         }
         
-        .btn-primary:hover {
-          transform: translateY(-3px);
-          box-shadow: 0 5px 15px rgba(0,0,0,0.1);
-        }
-        
-        .btn-secondary {
-          display: inline-block;
-          padding: 12px 30px;
-          background: transparent;
-          color: white;
-          border: 2px solid white;
-          border-radius: 50px;
-          font-weight: 600;
-          text-decoration: none;
-          transition: all 0.3s ease;
-        }
-        
-        .btn-secondary:hover {
-          background: rgba(255, 255, 255, 0.1);
-          transform: translateY(-3px);
-          box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        .card-body a:hover {
+          text-decoration: underline;
         }
         
         /* Responsive Adjustments */
@@ -501,21 +472,10 @@ const ReturnPolicy = () => {
           .policy-highlights {
             grid-template-columns: 1fr;
           }
-          
-          .cta-buttons {
-            flex-direction: column;
-            align-items: center;
-          }
-          
-          .btn-primary, .btn-secondary {
-            width: 100%;
-            max-width: 250px;
-            text-align: center;
-          }
         }
       `}</style>
     </div>
   );
 };
 
-export default ReturnPolicy;
+export default PrivacyPolicy;

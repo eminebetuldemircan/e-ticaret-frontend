@@ -1,4 +1,4 @@
-import { FaSearch, FaUser, FaShoppingCart, FaHeart } from 'react-icons/fa';
+import { FaSearch, FaUser, FaShoppingCart, FaHeart } from "react-icons/fa";
 
 export default function Header() {
   return (
@@ -26,10 +26,10 @@ export default function Header() {
 
         {/* Kullanıcı İşlemleri */}
         <div className="flex items-center space-x-4">
-          <button className="flex items-center space-x-1">
+          <a href="/login" className="flex items-center space-x-1">
             <FaUser />
             <span className="hidden md:inline">Giriş Yap</span>
-          </button>
+          </a>
           <button className="flex items-center space-x-1">
             <FaHeart />
             <span className="hidden md:inline">Favoriler</span>
@@ -47,8 +47,21 @@ export default function Header() {
       {/* Kategori Menüsü */}
       <nav className="bg-blue-600 text-white">
         <div className="container mx-auto px-4 py-2 flex overflow-x-auto">
-          {['Elektronik', 'Moda', 'Ev & Yaşam', 'Spor', 'Kozmetik', 'Petshop', 'Kitap', 'Market'].map((cat) => (
-            <a key={cat} href="#" className="px-4 py-1 whitespace-nowrap hover:bg-blue-700 rounded">
+          {[
+            "Elektronik",
+            "Moda",
+            "Ev & Yaşam",
+            "Spor",
+            "Kozmetik",
+            "Petshop",
+            "Kitap",
+            "Market",
+          ].map((cat) => (
+            <a
+              key={cat}
+              href="#"
+              className="px-4 py-1 whitespace-nowrap hover:bg-blue-700 rounded"
+            >
               {cat}
             </a>
           ))}

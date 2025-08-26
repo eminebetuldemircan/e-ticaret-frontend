@@ -1,27 +1,54 @@
-import React, { useState, useEffect } from 'react';
-import { 
-  FaTruck, FaPhone, FaMapMarkerAlt, FaQuestionCircle, FaShoppingBag, 
-  FaSearch, FaUser, FaHeart, FaShoppingCart, FaBolt, FaTshirt, 
-  FaHome, FaBook, FaFutbol, FaPaw, FaUtensils, FaSpa, FaStar, 
-  FaStarHalfAlt, FaCartPlus, FaShieldAlt, FaUndo, FaHeadset,
-  FaFacebookF, FaTwitter, FaInstagram, FaYoutube, FaCalendarAlt,
-  FaComment, FaTags, FaChevronRight, FaChevronLeft, FaCcVisa,
-  FaCcMastercard, FaCcPaypal, FaCcApplePay, FaLinkedinIn, FaPinterestP
-} from 'react-icons/fa';
-import { Link } from 'react-router-dom';
 
-const ModernMagaza = () => {
+import React, { useState, useEffect } from "react";
+import {
+  FaTruck,
+  FaPhone,
+  FaMapMarkerAlt,
+  FaQuestionCircle,
+  FaSearch,
+  FaUser,
+  FaHeart,
+  FaShoppingCart,
+  FaStar,
+  FaStarHalfAlt,
+  FaCartPlus,
+  FaShieldAlt,
+  FaUndo,
+  FaHeadset,
+  FaFacebookF,
+  FaTwitter,
+  FaInstagram,
+  FaYoutube,
+  FaChevronRight,
+  FaCcVisa,
+  FaCcMastercard,
+  FaCcPaypal,
+  FaLinkedinIn,
+  FaPinterestP,
+} from "react-icons/fa";
+import { Link, useNavigate } from "react-router-dom";
+import logo from "./logo.png";
+import { useDispatch, useSelector } from "react-redux";
+import { logout } from "../redux/actions/AuthAction";
+
+const Home = () => {
   const [currentSlide, setCurrentSlide] = useState(0);
   const [cartCount, setCartCount] = useState(0);
   const [showMobileMenu, setShowMobileMenu] = useState(false);
-  const [email, setEmail] = useState('');
+  const [email, setEmail] = useState("");
   const [isSubscribed, setIsSubscribed] = useState(false);
-  const [showLoginModal, setShowLoginModal] = useState(false);
-  const [showRegisterModal, setShowRegisterModal] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
 
+  const auth = useSelector((state) => state.auth);
+  const dispatch = useDispatch();
+  const navigate = useNavigate();
+  // çıkış yapma işlemi
+  const handleLogout = () => {
+    dispatch(logout());
+  };
   const categories = [
-    {name: "Yeni Gelenler", count: "150+" },
-    {name: "Üst Giyim", count: "320+" },
+    { name: "Yeni Gelenler", count: "150+" },
+    { name: "Üst Giyim", count: "320+" },
     { name: "Alt Giyim", count: "280+" },
     { name: "Dış Giyim", count: "190+" },
     { name: "Erkek Giyim", count: "420+" },
@@ -30,29 +57,111 @@ const ModernMagaza = () => {
     { name: "Şal", count: "90+" },
     { name: "Eşarp", count: "120+" },
     { name: "Aksesuar", count: "310+" },
-    { name: "Kozmetik", count: "270+" }
+    { name: "Kozmetik", count: "270+" },
   ];
 
   const products = [
-    { id: 1, name: "Baskılı Oversize Tişört", price: 199.99, oldPrice: 249.99, discount: 20, rating: 4.5, isNew: false },
-    { id: 2, name: "Slim Fit Kot Pantolon", price: 349.99, oldPrice: 399.99, discount: 12, rating: 4, isNew: true },
-    { id: 3, name: "Deri Ceket", price: 899.99, oldPrice: 1099.99, discount: 18, rating: 5, isNew: false },
-    { id: 4, name: "Spor Ayakkabı", price: 599.99, oldPrice: 699.99, discount: 14, rating: 4.5, isNew: false },
-    { id: 5, name: "Kadın Çanta", price: 459.99, oldPrice: 599.99, discount: 23, rating: 4, isNew: true },
-    { id: 6, name: "Şık Kravat", price: 149.99, oldPrice: 179.99, discount: 16, rating: 3.5, isNew: false },
-    { id: 7, name: "Güneş Gözlüğü", price: 279.99, oldPrice: 349.99, discount: 20, rating: 5, isNew: false },
-    { id: 8, name: "Desenli Eşarp", price: 99.99, oldPrice: 129.99, discount: 23, rating: 4, isNew: true }
+    {
+      id: 1,
+      name: "Baskılı Oversize Tişört",
+      price: 199.99,
+      oldPrice: 249.99,
+      discount: 20,
+      rating: 4.5,
+      isNew: false,
+      category: "Üst Giyim",
+    },
+    {
+      id: 2,
+      name: "Slim Fit Kot Pantolon",
+      price: 349.99,
+      oldPrice: 399.99,
+      discount: 12,
+      rating: 4,
+      isNew: true,
+      category: "Alt Giyim",
+    },
+    {
+      id: 3,
+      name: "Deri Ceket",
+      price: 899.99,
+      oldPrice: 1099.99,
+      discount: 18,
+      rating: 5,
+      isNew: false,
+      category: "Dış Giyim",
+    },
+    {
+      id: 4,
+      name: "Spor Ayakkabı",
+      price: 599.99,
+      oldPrice: 699.99,
+      discount: 14,
+      rating: 4.5,
+      isNew: false,
+      category: "Ayakkabı",
+    },
+    {
+      id: 5,
+      name: "Kadın Çanta",
+      price: 459.99,
+      oldPrice: 599.99,
+      discount: 23,
+      rating: 4,
+      isNew: true,
+      category: "Çanta/Cüzdan",
+    },
+    {
+      id: 6,
+      name: "Şık Kravat",
+      price: 149.99,
+      oldPrice: 179.99,
+      discount: 16,
+      rating: 3.5,
+      isNew: false,
+      category: "Aksesuar",
+    },
+    {
+      id: 7,
+      name: "Güneş Gözlüğü",
+      price: 279.99,
+      oldPrice: 349.99,
+      discount: 20,
+      rating: 5,
+      isNew: false,
+      category: "Aksesuar",
+    },
+    {
+      id: 8,
+      name: "Desenli Eşarp",
+      price: 99.99,
+      oldPrice: 129.99,
+      discount: 23,
+      rating: 4,
+      isNew: true,
+      category: "Eşarp",
+    },
   ];
 
   useEffect(() => {
     const interval = setInterval(() => {
       setCurrentSlide((prev) => (prev + 1) % 3);
     }, 5000);
-    return () => clearInterval(interval);
+
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 50);
+    };
+
+    window.addEventListener("scroll", handleScroll);
+
+    return () => {
+      clearInterval(interval);
+      window.removeEventListener("scroll", handleScroll);
+    };
   }, []);
 
   const addToCart = (productName, productPrice) => {
-    setCartCount(prev => prev + 1);
+    setCartCount((prev) => prev + 1);
     alert(`${productName} (${productPrice}₺) sepete eklendi!`);
   };
 
@@ -60,7 +169,7 @@ const ModernMagaza = () => {
     e.preventDefault();
     if (email) {
       setIsSubscribed(true);
-      setEmail('');
+      setEmail("");
       setTimeout(() => setIsSubscribed(false), 3000);
     }
   };
@@ -69,157 +178,78 @@ const ModernMagaza = () => {
     const stars = [];
     const fullStars = Math.floor(rating);
     const hasHalfStar = rating % 1 >= 0.5;
-    
+
     for (let i = 0; i < fullStars; i++) {
-      stars.push(<FaStar key={`full-${i}`} />);
+      stars.push(<FaStar key={`full-${i}`} className="star" />);
     }
-    
+
     if (hasHalfStar) {
-      stars.push(<FaStarHalfAlt key="half" />);
+      stars.push(<FaStarHalfAlt key="half" className="star" />);
     }
-    
+
     const emptyStars = 5 - stars.length;
     for (let i = 0; i < emptyStars; i++) {
-      stars.push(<FaStar key={`empty-${i}`} style={{ opacity: 0.3 }} />);
+      stars.push(<FaStar key={`empty-${i}`} className="star empty" />);
     }
-    
+
     return stars;
-  };
-
-  const toggleLoginModal = () => {
-    setShowLoginModal(!showLoginModal);
-    setShowRegisterModal(false);
-  };
-
-  const toggleRegisterModal = () => {
-    setShowRegisterModal(!showRegisterModal);
-    setShowLoginModal(false);
   };
 
   return (
     <div className="modern-store">
-      {/* Login Modal */}
-      {showLoginModal && (
-        <div className="modal-overlay">
-          <div className="auth-modal">
-            <button className="close-modal" onClick={toggleLoginModal}>×</button>
-            <div className="modal-header">
-              <h2>Hesabınıza Giriş Yapın</h2>
-              <p>ModernMağaza'ya hoş geldiniz</p>
-            </div>
-            <form className="auth-form">
-              <div className="form-group">
-                <label htmlFor="login-email">E-posta Adresi</label>
-                <div className="input-group">
-                  <span className="input-icon"><FaUser /></span>
-                  <input type="email" id="login-email" placeholder="E-posta adresiniz" />
-                </div>
-              </div>
-              <div className="form-group">
-                <label htmlFor="login-password">Şifre</label>
-                <div className="input-group">
-                 
-                  <input type="password" id="login-password" placeholder="Şifreniz" />
-                </div>
-              </div>
-              <div className="form-options">
-                <div className="remember-me">
-                  <input type="checkbox" id="remember" />
-                  <label htmlFor="remember">Beni Hatırla</label>
-                </div>
-                <Link to="/sifremi-unuttum" className="forgot-password">Şifremi Unuttum?</Link>
-              </div>
-              <button type="submit" className="auth-btn">Giriş Yap</button>
-              <div className="auth-switch">
-                Hesabınız yok mu? <button type="button" onClick={toggleRegisterModal}>Kayıt Olun</button>
-              </div>
-            </form>
-          </div>
-        </div>
-      )}
-
-      {/* Register Modal */}
-      {showRegisterModal && (
-        <div className="modal-overlay">
-          <div className="auth-modal">
-            <button className="close-modal" onClick={toggleRegisterModal}>×</button>
-            <div className="modal-header">
-              <h2>Yeni Hesap Oluştur</h2>
-              <p>Lütfen bilgilerinizi girin</p>
-            </div>
-            <form className="auth-form">
-              <div className="form-row">
-                <div className="form-group">
-                  <label htmlFor="register-firstname">Adınız</label>
-                  <div className="input-group">
-                    <span className="input-icon"><FaUser /></span>
-                    <input type="text" id="register-firstname" placeholder="Adınız" />
-                  </div>
-                </div>
-                <div className="form-group">
-                  <label htmlFor="register-lastname">Soyadınız</label>
-                  <div className="input-group">
-                    <span className="input-icon"><FaUser /></span>
-                    <input type="text" id="register-lastname" placeholder="Soyadınız" />
-                  </div>
-                </div>
-              </div>
-              <div className="form-group">
-                <label htmlFor="register-email">E-posta</label>
-                <div className="input-group">
-                
-                  <input type="email" id="register-email" placeholder="E-posta adresiniz" />
-                </div>
-              </div>
-              <div className="form-group">
-                <label htmlFor="register-password">Şifre</label>
-                <div className="input-group">
-                 
-                  <input type="password" id="register-password" placeholder="Şifreniz (min 6 karakter)" />
-                </div>
-              </div>
-              <div className="form-group">
-                <label htmlFor="register-confirm">Şifre Tekrar</label>
-                <div className="input-group">
-                 
-                  <input type="password" id="register-confirm" placeholder="Şifrenizi tekrar girin" />
-                </div>
-              </div>
-              <button type="submit" className="auth-btn">Kayıt Ol</button>
-              <div className="auth-switch">
-                Zaten hesabınız var mı? <button type="button" onClick={toggleLoginModal}>Giriş Yapın</button>
-              </div>
-            </form>
-          </div>
-        </div>
-      )}
-
       {/* Top Bar */}
       <div className="top-bar">
         <div className="container">
           <div className="top-message">
-            <FaTruck /> <span>1500₺ ve üzeri alışverişlerde ücretsiz kargo!</span>
+            <FaTruck className="top-icon" />{" "}
+            <span>1500₺ ve üzeri alışverişlerde ücretsiz kargo!</span>
           </div>
           <div className="top-links">
-            <a href="#"><FaPhone /> <span>Destek Hattı</span></a>
-            <a href="#"><FaMapMarkerAlt /> <span>Mağazalarımız</span></a>
-            <a href="#"><FaQuestionCircle /> <span>Yardım</span></a>
-            <div className="auth-links">
-              <button onClick={toggleLoginModal}><FaUser /> Giriş Yap</button>
-              <button onClick={toggleRegisterModal}>Üye Ol</button>
-            </div>
+            <a href="#">
+              <FaPhone className="top-icon" /> <span>Destek Hattı</span>
+            </a>
+            <a href="#">
+              <FaMapMarkerAlt className="top-icon" /> <span>Mağazalarımız</span>
+            </a>
+            <a href="#">
+              <FaQuestionCircle className="top-icon" /> <span>Yardım</span>
+            </a>
+          
+            {auth.authenticate ? (
+              <div className="auth-links">
+                <span className="flex items-center space-x-2">
+                  <FaUser className="auth-icon" />
+                  <span> {auth.user.firstName}
+                  <a className="ms-2">{auth.user.lastName}</a></span>
+                </span>
+                <button
+                  onClick={handleLogout}
+                  className="ml-4 text-red-500 hover:underline"
+                >
+                  Çıkış Yap
+                </button>
+              </div>
+            ) : (
+              <div className="auth-links flex items-center space-x-4">
+                <Link to="/login" className="flex items-center space-x-1">
+                  <FaUser className="auth-icon" />
+                  <span>Giriş Yap</span>
+                </Link>
+                <Link to="/register">Üye Ol</Link>
+              </div>
+            )}
           </div>
         </div>
       </div>
 
       {/* Header */}
-      <header className="header">
+      <header className={`header ${isScrolled ? "scrolled" : ""}`}>
         <div className="container">
           <div className="logo">
-            <FaShoppingBag /> <span>Modern Mağaza</span>
+            <img src={logo} alt="Modern Mağaza" className="logo-img" />
           </div>
-          
-          <nav className={`nav-links ${showMobileMenu ? 'show' : ''}`}>
+
+          <nav className={`nav-links ${showMobileMenu ? "show" : ""}`}>
             <Link to="/">Ana Sayfa</Link>
             <Link to="/urunler">Yeni Gelenler</Link>
             <Link to="/kadin">Kadın</Link>
@@ -227,31 +257,34 @@ const ModernMagaza = () => {
             <Link to="/indirim">İndirim</Link>
             <Link to="/outlet">Outlet</Link>
           </nav>
-          
+
           <div className="header-actions">
             <div className="search-bar">
               <input type="text" placeholder="Ürün ara..." />
-              <button><FaSearch /></button>
-            </div>
-            
-            <div className="user-actions">
-              <button className="user-action" onClick={toggleLoginModal}>
-                <FaUser />
+              <button className="search-btn">
+                <FaSearch />
               </button>
+            </div>
+
+            <div className="user-actions">
+              
               <Link to="/favoriler" className="user-action">
                 <FaHeart />
               </Link>
               <Link to="/sepet" className="user-action cart">
                 <FaShoppingCart />
-                {cartCount > 0 && <span className="cart-count">{cartCount}</span>}
+                {cartCount > 0 && (
+                  <span className="cart-count">{cartCount}</span>
+                )}
               </Link>
             </div>
-            
-            <button 
+
+            <button
               className="mobile-menu-toggle"
               onClick={() => setShowMobileMenu(!showMobileMenu)}
+              aria-label="Mobile Menu"
             >
-              {showMobileMenu ? '✕' : '☰'}
+              {showMobileMenu ? "✕" : "☰"}
             </button>
           </div>
         </div>
@@ -259,48 +292,64 @@ const ModernMagaza = () => {
 
       {/* Hero Slider */}
       <section className="hero-slider">
-        <div 
-          className={`slide ${currentSlide === 0 ? 'active' : ''}`}
-          style={{ backgroundImage: "url('https://images.unsplash.com/photo-1483985988355-763728e1935b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80')" }}
+        <div
+          className={`slide ${currentSlide === 0 ? "active" : ""}`}
+          style={{
+            backgroundImage:
+              "linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('https://images.unsplash.com/photo-1483985988355-763728e1935b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80')",
+          }}
         >
           <div className="slide-content">
-            <span className="badge">YENİ SEZON</span>
+            <span className="badge pulse">YENİ SEZON</span>
             <h2>Yaz Modasında Şıklığınızı Konuşturun</h2>
             <p>Yeni sezonun en trend ürünleriyle gardırobunuzu yenileyin</p>
-            <Link to="/koleksiyon" className="btn">Alışverişe Başla</Link>
+            <Link to="/koleksiyon" className="btn btn-primary">
+              Alışverişe Başla
+            </Link>
           </div>
         </div>
-        
-        <div 
-          className={`slide ${currentSlide === 1 ? 'active' : ''}`}
-          style={{ backgroundImage: "url('https://images.unsplash.com/photo-1551232864-3f0890e580d9?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1887&q=80')" }}
+
+        <div
+          className={`slide ${currentSlide === 1 ? "active" : ""}`}
+          style={{
+            backgroundImage:
+              "linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('https://images.unsplash.com/photo-1551232864-3f0890e580d9?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1887&q=80')",
+          }}
         >
           <div className="slide-content">
-            <span className="badge">%50 İNDİRİM</span>
+            <span className="badge pulse">%50 İNDİRİM</span>
             <h2>Büyük Yaz İndirimleri</h2>
             <p>Sezon sonu indirimleriyle %50'ye varan indirimler</p>
-            <Link to="/indirim" className="btn">Hemen Al</Link>
+            <Link to="/indirim" className="btn btn-primary">
+              Hemen Al
+            </Link>
           </div>
         </div>
-        
-        <div 
-          className={`slide ${currentSlide === 2 ? 'active' : ''}`}
-          style={{ backgroundImage: "url('https://images.unsplash.com/photo-1555529669-e69e7aa0ba9a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1974&q=80')" }}
+
+        <div
+          className={`slide ${currentSlide === 2 ? "active" : ""}`}
+          style={{
+            backgroundImage:
+              "linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('https://images.unsplash.com/photo-1555529669-e69e7aa0ba9a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1974&q=80')",
+          }}
         >
           <div className="slide-content">
-            <span className="badge">YENİ KOLEKSİYON</span>
+            <span className="badge pulse">YENİ KOLEKSİYON</span>
             <h2>Premium Deri Ürünler</h2>
             <p>Kaliteli deri ürünlerle şıklığınızı tamamlayın</p>
-            <Link to="/deri-urunler" className="btn">Keşfet</Link>
+            <Link to="/deri-urunler" className="btn btn-primary">
+              Keşfet
+            </Link>
           </div>
         </div>
-        
+
         <div className="slider-controls">
           {[0, 1, 2].map((index) => (
             <button
               key={index}
-              className={`slider-dot ${currentSlide === index ? 'active' : ''}`}
+              className={`slider-dot ${currentSlide === index ? "active" : ""}`}
               onClick={() => setCurrentSlide(index)}
+              aria-label={`Slide ${index + 1}`}
             />
           ))}
         </div>
@@ -310,29 +359,37 @@ const ModernMagaza = () => {
       <section className="services">
         <div className="container">
           <div className="service">
-            <FaTruck className="icon" />
-            <div>
+            <div className="service-icon">
+              <FaTruck />
+            </div>
+            <div className="service-content">
               <h3>Ücretsiz Kargo</h3>
               <p>1500₺ ve üzeri siparişlerde</p>
             </div>
           </div>
           <div className="service">
-            <FaUndo className="icon" />
-            <div>
+            <div className="service-icon">
+              <FaUndo />
+            </div>
+            <div className="service-content">
               <h3>Kolay İade</h3>
               <p>14 gün içinde iade imkanı</p>
             </div>
           </div>
           <div className="service">
-            <FaShieldAlt className="icon" />
-            <div>
+            <div className="service-icon">
+              <FaShieldAlt />
+            </div>
+            <div className="service-content">
               <h3>Güvenli Alışveriş</h3>
               <p>256-bit SSL sertifikası</p>
             </div>
           </div>
           <div className="service">
-            <FaHeadset className="icon" />
-            <div>
+            <div className="service-icon">
+              <FaHeadset />
+            </div>
+            <div className="service-content">
               <h3>7/24 Destek</h3>
               <p>Canlı destek hattı</p>
             </div>
@@ -345,11 +402,14 @@ const ModernMagaza = () => {
         <div className="container">
           <h2 className="section-title">Kategoriler</h2>
           <p className="section-subtitle">İlgi alanınıza göre keşfedin</p>
-          
+
           <div className="category-grid">
             {categories.map((category, index) => (
-              <Link to={`/${category.name.toLowerCase().replace(' ', '-')}`} className="category-card" key={index}>
-                <div className="category-icon">{category.icon}</div>
+              <Link
+                to={`/${category.name.toLowerCase().replace(" ", "-")}`}
+                className="category-card"
+                key={index}
+              >
                 <h3>{category.name}</h3>
                 <p>{category.count} Ürün</p>
               </Link>
@@ -363,17 +423,27 @@ const ModernMagaza = () => {
         <div className="container">
           <div className="section-header">
             <h2 className="section-title">Öne Çıkan Ürünler</h2>
-            <Link to="/tum-urunler" className="view-all">Tümünü Gör <FaChevronRight /></Link>
+            <Link to="/tum-urunler" className="view-all">
+              Tümünü Gör <FaChevronRight className="view-all-icon" />
+            </Link>
           </div>
-          
+
           <div className="product-grid">
-            {products.slice(0, 4).map(product => (
+            {products.slice(0, 4).map((product) => (
               <div className="product-card" key={product.id}>
-                {product.discount > 0 && <span className="discount-badge">-%{product.discount}</span>}
+                {product.discount > 0 && (
+                  <span className="discount-badge">-%{product.discount}</span>
+                )}
                 {product.isNew && <span className="new-badge">YENİ</span>}
+
                 <div className="product-image">
-                  <img src={`https://picsum.photos/300/400?random=${product.id}`} alt={product.name} />
+                  <img
+                    src={`https://source.unsplash.com/random/300x300/?fashion,${product.category},${product.id}`}
+                    alt={product.name}
+                    loading="lazy"
+                  />
                 </div>
+
                 <div className="product-info">
                   <h3>{product.name}</h3>
                   <div className="rating">
@@ -381,14 +451,23 @@ const ModernMagaza = () => {
                     <span>(0)</span>
                   </div>
                   <div className="price">
-                    <span className="current-price">{product.price.toFixed(2)}₺</span>
-                    {product.oldPrice && <span className="old-price">{product.oldPrice.toFixed(2)}₺</span>}
+                    <span className="current-price">
+                      {product.price.toFixed(2)}₺
+                    </span>
+                    {product.oldPrice && (
+                      <span className="old-price">
+                        {product.oldPrice.toFixed(2)}₺
+                      </span>
+                    )}
                   </div>
-                  <button 
+                  <button
                     className="add-to-cart"
-                    onClick={() => addToCart(product.name, product.price.toFixed(2))}
+                    onClick={() =>
+                      addToCart(product.name, product.price.toFixed(2))
+                    }
+                    aria-label="Sepete Ekle"
                   >
-                    <FaCartPlus /> Sepete Ekle
+                    <FaCartPlus className="cart-icon" /> Sepete Ekle
                   </button>
                 </div>
               </div>
@@ -403,7 +482,9 @@ const ModernMagaza = () => {
           <div className="banner-content">
             <h2>Sezonun En İyi Kombinleri</h2>
             <p>Her gün için şık kombinler Modern Mağaza'da!</p>
-            <Link to="/kombinler" className="btn">Keşfet</Link>
+            <Link to="/kombinler" className="btn btn-secondary">
+              Keşfet
+            </Link>
           </div>
         </div>
       </section>
@@ -413,16 +494,26 @@ const ModernMagaza = () => {
         <div className="container">
           <div className="section-header">
             <h2 className="section-title">İndirimli Ürünler</h2>
-            <Link to="/indirimli-urunler" className="view-all">Tümünü Gör <FaChevronRight /></Link>
+            <Link to="/indirimli-urunler" className="view-all">
+              Tümünü Gör <FaChevronRight className="view-all-icon" />
+            </Link>
           </div>
-          
+
           <div className="product-grid">
-            {products.slice(4, 8).map(product => (
+            {products.slice(4, 8).map((product) => (
               <div className="product-card" key={product.id}>
-                {product.discount > 0 && <span className="discount-badge">-%{product.discount}</span>}
+                {product.discount > 0 && (
+                  <span className="discount-badge">-%{product.discount}</span>
+                )}
                 {product.isNew && <span className="new-badge">YENİ</span>}
                 <div className="product-image">
-                  <img src={`=${product.id + 10}`} alt={product.name} />
+                  <img
+                    src={`https://source.unsplash.com/random/300x300/?fashion,${
+                      product.category
+                    },${product.id + 10}`}
+                    alt={product.name}
+                    loading="lazy"
+                  />
                 </div>
                 <div className="product-info">
                   <h3>{product.name}</h3>
@@ -431,14 +522,23 @@ const ModernMagaza = () => {
                     <span>(0)</span>
                   </div>
                   <div className="price">
-                    <span className="current-price">{product.price.toFixed(2)}₺</span>
-                    {product.oldPrice && <span className="old-price">{product.oldPrice.toFixed(2)}₺</span>}
+                    <span className="current-price">
+                      {product.price.toFixed(2)}₺
+                    </span>
+                    {product.oldPrice && (
+                      <span className="old-price">
+                        {product.oldPrice.toFixed(2)}₺
+                      </span>
+                    )}
                   </div>
-                  <button 
+                  <button
                     className="add-to-cart"
-                    onClick={() => addToCart(product.name, product.price.toFixed(2))}
+                    onClick={() =>
+                      addToCart(product.name, product.price.toFixed(2))
+                    }
+                    aria-label="Sepete Ekle"
                   >
-                    <FaCartPlus /> Sepete Ekle
+                    <FaCartPlus className="cart-icon" /> Sepete Ekle
                   </button>
                 </div>
               </div>
@@ -454,15 +554,18 @@ const ModernMagaza = () => {
             <h2>Bültenimize Üye Olun</h2>
             <p>Tüm indirim ve fırsatlardan ilk sizin haberiniz olsun!</p>
           </div>
-          <form onSubmit={handleSubscribe}>
-            <input 
-              type="email" 
-              placeholder="E-posta adresiniz" 
+          <form onSubmit={handleSubscribe} className="newsletter-form">
+            <input
+              type="email"
+              placeholder="E-posta adresiniz"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              required 
+              required
+              aria-label="E-posta adresi"
             />
-            <button type="submit">Abone Ol</button>
+            <button type="submit" className="btn btn-newsletter">
+              Abone Ol
+            </button>
           </form>
           {isSubscribed && (
             <div className="subscribe-message">
@@ -479,33 +582,59 @@ const ModernMagaza = () => {
             <div className="footer-col">
               <h3>Müşteri Hizmetleri</h3>
               <ul>
-                <li><Link to="/sikca-sorulan-sorular">Sıkça Sorulan Sorular</Link></li>
-                <li><Link to="/odeme-secenekleri">Ödeme Seçenekleri</Link></li>
-                <li><Link to="/teslimat-ve-iade">Teslimat ve İade</Link></li>
-                <li><Link to="/site-kullanim">Site Kullanımı</Link></li>
-                <li><Link to="/uyelik-bilgileri">Üyelik Bilgileri</Link></li>
+                <li>
+                  <Link to="/sikca-sorulan-sorular">Sıkça Sorulan Sorular</Link>
+                </li>
+                <li>
+                  <Link to="/odeme-secenekleri">Ödeme Seçenekleri</Link>
+                </li>
+                <li>
+                  <Link to="/teslimat-ve-iade">Teslimat ve İade</Link>
+                </li>
+                <li>
+                  <Link to="/site-kullanim">Site Kullanımı</Link>
+                </li>
+                <li>
+                  <Link to="/uyelik-bilgileri">Üyelik Bilgileri</Link>
+                </li>
               </ul>
             </div>
-            
+
             <div className="footer-col">
               <h3>Modern Mağaza</h3>
               <ul>
-                <li><Link to="/hakkimizda">Hakkımızda</Link></li>
-                <li><Link to="/gizlilik-politikasi">Gizlilik Politikası</Link></li>
-                <li><Link to="/kullanim-kosullari">Kullanım Koşulları</Link></li>
-                <li><Link to="/iletisim">İletişim</Link></li>
+                <li>
+                  <Link to="/hakkimizda">Hakkımızda</Link>
+                </li>
+                <li>
+                  <Link to="/gizlilik-politikasi">Gizlilik Politikası</Link>
+                </li>
+                <li>
+                  <Link to="/kullanim-kosullari">Kullanım Koşulları</Link>
+                </li>
+                <li>
+                  <Link to="/iletisim">İletişim</Link>
+                </li>
               </ul>
             </div>
-            
+
             <div className="footer-col">
               <h3>Bizi Takip Edin</h3>
               <div className="social-links">
-                <a href="#"><FaInstagram /></a>
-                <a href="#"><FaFacebookF /></a>
-                <a href="#"><FaTwitter /></a>
-                <a href="#"><FaYoutube /></a>
+                <a href="#" aria-label="Instagram">
+                  <FaInstagram />
+                </a>
+                <a href="#" aria-label="Facebook">
+                  <FaFacebookF />
+                </a>
+                <a href="#" aria-label="Twitter">
+                  <FaTwitter />
+                </a>
+                <a href="#" aria-label="YouTube">
+                  <FaYoutube />
+                </a>
               </div>
-              
+
               <h3>Ödeme Yöntemleri</h3>
               <div className="payment-methods">
                 <FaCcVisa />
@@ -513,281 +642,157 @@ const ModernMagaza = () => {
                 <FaCcPaypal />
               </div>
             </div>
-            
+
             <div className="footer-col contact">
               <h3>İletişim</h3>
-              <p><FaPhone /> +90 (850) 255 06 45</p>
+              <p>
+                <FaPhone className="contact-icon" /> +90 (850) 255 06 45
+              </p>
               <p>Çağrı Merkezi: 09:00 - 18:00</p>
             </div>
           </div>
-          
-          <div className="footer-bottom">
-            <p>Copyright © 2025 modernmagaza.com. Tüm hakları saklıdır.</p>
+  <div className="footer-bottom">
+            <p>© 2025 Modern Mağaza. Tüm hakları saklıdır.</p>
           </div>
         </div>
       </footer>
 
       <style jsx>{`
         :root {
-          --primary: #fcca7bff;
-          --primary-dark: #E05D5D;
-          --secondary: #4ECDC4;
-          --dark: #333333;
-          --light: #F8F9FA;
-          --gray: #6C757D;
-          --white: #FFFFFF;
+          --primary: #8a68a8ff;
+          --primary-light: #f7f7f7ff;
+          --primary-dark: #9164b8ff;
+          --secondary: #2ed573;
+          --secondary-dark: #b5179e;
+          --dark: #2f3542;
+          --dark-light: #57606f;
+          --light: #f1f2f6;
+          --light-dark: #dfe4ea;
+          --white: #ffffff;
           --black: #000000;
-          --success: #28A745;
-          --danger: #DC3545;
-          --warning: #FFC107;
-          --info: #17A2B8;
+          --success: #2ed573;
+          --danger: #ff4757;
+          --warning: #dfe4ea;
+          --info: #1e90ff;
+          --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+          --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.12);
+          --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.1);
+          --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.1);
+          --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+          --border-radius: 8px;
+          --border-radius-sm: 4px;
         }
-        
+
         * {
           margin: 0;
           padding: 0;
           box-sizing: border-box;
-          font-family: 'Poppins', sans-serif;
         }
-        
+
         body {
+          font-family: "Poppins", sans-serif;
           background-color: var(--light);
           color: var(--dark);
+          line-height: 1.6;
         }
-        
+
         a {
           text-decoration: none;
           color: inherit;
+          transition: var(--transition);
         }
-        
+
         .container {
           max-width: 1200px;
           margin: 0 auto;
           padding: 0 15px;
+          width: 100%;
         }
-        
+
+        /* Buttons */
         .btn {
           display: inline-block;
-          background: var(--primary);
-          color: white;
-          padding: 10px 25px;
-          border-radius: 5px;
-          font-weight: bold;
-          transition: all 0.3s;
-          border: none;
-          cursor: pointer;
-        }
-        
-        .btn:hover {
-          background: var(--primary-dark);
-          transform: translateY(-2px);
-        }
-        
-        /* Modal Stilleri */
-        .modal-overlay {
-          position: fixed;
-          top: 0;
-          left: 0;
-          right: 0;
-          bottom: 0;
-          background: rgba(0,0,0,0.5);
-          display: flex;
-          justify-content: center;
-          align-items: center;
-          z-index: 1000;
-        }
-        
-        .auth-modal {
-          background: var(--white);
-          border-radius: 10px;
-          width: 100%;
-          max-width: 500px;
-          padding: 30px;
-          position: relative;
-          box-shadow: 0 5px 30px rgba(0,0,0,0.2);
-          animation: modalFadeIn 0.3s ease;
-        }
-        
-        @keyframes modalFadeIn {
-          from {
-            opacity: 0;
-            transform: translateY(-20px);
-          }
-          to {
-            opacity: 1;
-            transform: translateY(0);
-          }
-        }
-        
-        .close-modal {
-          position: absolute;
-          top: 15px;
-          right: 15px;
-          background: none;
-          border: none;
-          font-size: 1.5rem;
-          cursor: pointer;
-          color: var(--gray);
-        }
-        
-        .modal-header {
+          padding: 12px 24px;
+          border-radius: var(--border-radius);
+          font-weight: 600;
           text-align: center;
-          margin-bottom: 25px;
+          cursor: pointer;
+          transition: var(--transition);
+          border: none;
+          font-size: 0.95rem;
         }
-        
-        .modal-header h2 {
-          font-size: 1.8rem;
-          margin-bottom: 10px;
-          color: var(--dark);
-        }
-        
-        .modal-header p {
-          color: var(--gray);
-          font-size: 0.9rem;
-        }
-        
-        .auth-form {
-          display: flex;
-          flex-direction: column;
-          gap: 20px;
-        }
-        
-        .form-row {
-          display: flex;
-          gap: 15px;
-        }
-        
-        .form-group {
-          display: flex;
-          flex-direction: column;
-          gap: 8px;
-          width: 100%;
-        }
-        
-        .form-group label {
-          font-size: 0.9rem;
-          font-weight: 500;
-          color: var(--dark);
-        }
-        
-        .input-group {
-          position: relative;
-        }
-        
-        .input-icon {
-          position: absolute;
-          left: 15px;
-          top: 50%;
-          transform: translateY(-50%);
-          color: var(--gray);
-        }
-        
-        .input-group input {
-          width: 100%;
-          padding: 12px 15px 12px 45px;
-          border: 1px solid #ddd;
-          border-radius: 5px;
-          font-size: 0.9rem;
-          transition: all 0.3s;
-        }
-        
-        .input-group input:focus {
-          border-color: var(--primary);
-          outline: none;
-          box-shadow: 0 0 0 3px rgba(255, 107, 0, 0.2);
-        }
-        
-        .form-options {
-          display: flex;
-          justify-content: space-between;
-          align-items: center;
-          font-size: 0.9rem;
-        }
-        
-        .remember-me {
-          display: flex;
-          align-items: center;
-          gap: 5px;
-        }
-        
-        .remember-me input {
-          accent-color: var(--primary);
-        }
-        
-        .forgot-password {
-          color: var(--primary);
-          transition: all 0.3s;
-        }
-        
-        .forgot-password:hover {
-          text-decoration: underline;
-        }
-        
-        .auth-btn {
-          background: var(--primary);
+
+        .btn-primary {
+          background-color: var(--primary);
           color: var(--white);
-          border: none;
-          padding: 12px;
-          border-radius: 5px;
-          font-size: 1rem;
-          font-weight: 500;
-          cursor: pointer;
-          transition: all 0.3s;
-          width: 100%;
+          box-shadow: var(--shadow-sm);
         }
-        
-        .auth-btn:hover {
-          background: var(--primary-dark);
+
+        .btn-primary:hover {
+          background-color: var(--primary-dark);
+          transform: translateY(-2px);
+          box-shadow: var(--shadow-md);
         }
-        
-        .auth-switch {
-          text-align: center;
-          font-size: 0.9rem;
-          color: var(--gray);
+
+        .btn-secondary {
+          background-color: var(--secondary);
+          color: var(--white);
+          box-shadow: var(--shadow-sm);
         }
-        
-        .auth-switch button {
-          background: none;
-          border: none;
-          color: var(--primary);
-          font-weight: 500;
-          cursor: pointer;
-          transition: all 0.3s;
+
+        .btn-secondary:hover {
+          background-color: var(--secondary-dark);
+          transform: translateY(-2px);
+          box-shadow: var(--shadow-md);
         }
-        
-        .auth-switch button:hover {
-          text-decoration: underline;
+
+        .btn-newsletter {
+          background-color: var(--dark);
+          color: var(--white);
         }
-        
+
+        .btn-newsletter:hover {
+          background-color: var(--black);
+        }
+
         /* Top Bar */
         .top-bar {
           background: var(--dark);
           color: var(--white);
-          padding: 8px 0;
-          font-size: 0.9rem;
+          padding: 10px 0;
+          font-size: 0.85rem;
         }
-        
+
         .top-bar .container {
           display: flex;
           justify-content: space-between;
           align-items: center;
+          flex-wrap: wrap;
         }
-        
-        .top-message, .top-links {
+
+        .top-message,
+        .top-links {
           display: flex;
           align-items: center;
           gap: 15px;
         }
-        
+
+        .top-icon {
+          color: var(--primary-light);
+          font-size: 0.9rem;
+        }
+
         .top-links a {
           display: flex;
           align-items: center;
           gap: 5px;
           transition: opacity 0.3s;
+          color: rgba(255, 255, 255, 0.8);
         }
-        
+
         .top-links a:hover {
-          opacity: 0.8;
+          color: var(--white);
+          opacity: 1;
         }
 
         .auth-links {
@@ -797,158 +802,189 @@ const ModernMagaza = () => {
           margin-left: 20px;
         }
 
-        .auth-links button {
-          background: none;
-          border: none;
-          color: var(--white);
-          cursor: pointer;
-          transition: color 0.3s;
+        .auth-links a {
+          color: rgba(255, 255, 255, 0.8);
           display: flex;
           align-items: center;
           gap: 5px;
+          font-size: 0.85rem;
+        }
+
+        .auth-links a:hover {
+          color: var(--white);
+        }
+
+        .auth-icon {
           font-size: 0.9rem;
         }
 
-        .auth-links button:hover {
-          color: var(--primary);
-        }
-
-        .auth-links button:first-child {
-          display: flex;
-          align-items: center;
-          gap: 5px;
-        }
-        
         /* Header */
         .header {
           background: var(--white);
-          box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+          box-shadow: var(--shadow-sm);
           position: sticky;
           top: 0;
           z-index: 1000;
+          transition: var(--transition);
         }
-        
+
+        .header.scrolled {
+          box-shadow: var(--shadow-lg);
+        }
+
         .header .container {
           display: flex;
           justify-content: space-between;
           align-items: center;
           padding: 15px 0;
         }
-        
+
         .logo {
           display: flex;
           align-items: center;
           gap: 10px;
-          font-size: 1.5rem;
-          font-weight: bold;
-          color: var(--primary);
         }
-        
+
+        .logo-img {
+          width: 160px;
+          height: 70px;
+          object-fit: contain;
+        }
+
         .nav-links {
           display: flex;
           gap: 20px;
         }
-        
+
         .nav-links a {
           font-weight: 500;
-          transition: color 0.3s;
+          color: var(--dark);
+          padding: 5px 0;
+          position: relative;
         }
-        
-        .nav-links a:hover {
-          color: var(--primary);
+
+        .nav-links a::after {
+          content: "";
+          position: absolute;
+          bottom: 0;
+          left: 0;
+          width: 0;
+          height: 2px;
+          background: var(--primary);
+          transition: width 0.3s;
         }
-        
+
+        .nav-links a:hover::after {
+          width: 100%;
+        }
+
         .header-actions {
           display: flex;
           align-items: center;
-          gap: 15px;
+          gap: 20px;
         }
-        
+
         .search-bar {
           display: flex;
-          border: 1px solid #ddd;
-          border-radius: 5px;
+          border: 1px solid var(--light-dark);
+          border-radius: var(--border-radius);
           overflow: hidden;
+          transition: var(--transition);
         }
-        
+
+        .search-bar:hover {
+          border-color: var(--primary-light);
+        }
+
         .search-bar input {
-          padding: 8px 15px;
+          padding: 10px 15px;
           border: none;
           outline: none;
           min-width: 200px;
+          font-size: 0.9rem;
         }
-        
-        .search-bar button {
+
+        .search-btn {
           background: var(--primary);
-          color: white;
+          color: var(--white);
           border: none;
           padding: 0 15px;
           cursor: pointer;
+          transition: var(--transition);
         }
-        
+
+        .search-btn:hover {
+          background: var(--primary-dark);
+        }
+
         .user-actions {
           display: flex;
-          gap: 15px;
+          gap: 20px;
         }
-        
+
         .user-action {
           position: relative;
           color: var(--dark);
-          transition: color 0.3s;
-          background: none;
-          border: none;
-          cursor: pointer;
           font-size: 1.2rem;
+          transition: var(--transition);
+          display: flex;
+          align-items: center;
+          justify-content: center;
         }
-        
+
         .user-action:hover {
           color: var(--primary);
+          transform: translateY(-2px);
         }
-        
+
         .cart-count {
           position: absolute;
-          top: -5px;
-          right: -5px;
+          top: -8px;
+          right: -8px;
           background: var(--primary);
           color: white;
-          width: 18px;
-          height: 18px;
+          width: 20px;
+          height: 20px;
           border-radius: 50%;
           display: flex;
           align-items: center;
           justify-content: center;
           font-size: 0.7rem;
+          font-weight: bold;
         }
-        
+
         .mobile-menu-toggle {
           display: none;
           background: none;
           border: none;
           font-size: 1.5rem;
           cursor: pointer;
+          color: var(--dark);
+          padding: 5px;
         }
-        
+
         /* Hero Slider */
         .hero-slider {
           position: relative;
           height: 500px;
           overflow: hidden;
         }
-        
+
         .slide {
           position: absolute;
           width: 100%;
           height: 100%;
           background-size: cover;
           background-position: center;
+          background-repeat: no-repeat;
           opacity: 0;
           transition: opacity 1s ease;
         }
-        
+
         .slide.active {
           opacity: 1;
         }
-        
+
         .slide-content {
           position: absolute;
           top: 50%;
@@ -956,609 +992,745 @@ const ModernMagaza = () => {
           transform: translateY(-50%);
           max-width: 500px;
           color: white;
-          background: rgba(0,0,0,0.6);
+          background: rgba(0, 0, 0, 0.5);
           padding: 30px;
-          border-radius: 10px;
+          border-radius: var(--border-radius);
+          backdrop-filter: blur(5px);
+          animation: fadeInUp 0.8s ease;
         }
-        
-        .slide-content .badge {
+
+        @keyframes fadeInUp {
+          from {
+            opacity: 0;
+            transform: translateY(20px) translateY(-50%);
+          }
+          to {
+            opacity: 1;
+            transform: translateY(0) translateY(-50%);
+          }
+        }
+
+        .badge {
           display: inline-block;
           background: var(--primary);
+          color: white;
           padding: 5px 15px;
           border-radius: 20px;
           margin-bottom: 15px;
           font-weight: bold;
+          font-size: 0.8rem;
+          text-transform: uppercase;
+          letter-spacing: 1px;
         }
-        
+
+        .pulse {
+          animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+          0% {
+            transform: scale(1);
+          }
+          50% {
+            transform: scale(1.05);
+          }
+          100% {
+            transform: scale(1);
+          }
+        }
+
         .slide-content h2 {
           font-size: 2.5rem;
           margin-bottom: 15px;
+          line-height: 1.2;
         }
-        
+
         .slide-content p {
-          margin-bottom: 20px;
+          margin-bottom: 25px;
           font-size: 1.1rem;
+          opacity: 0.9;
         }
-        
+
         .slider-controls {
           position: absolute;
-          bottom: 20px;
+          bottom: 30px;
           left: 50%;
           transform: translateX(-50%);
           display: flex;
           gap: 10px;
+          z-index: 2;
         }
-        
+
         .slider-dot {
           width: 12px;
           height: 12px;
           border-radius: 50%;
-          background: rgba(255,255,255,0.5);
+          background: rgba(255, 255, 255, 0.5);
           cursor: pointer;
-          transition: all 0.3s;
+          transition: var(--transition);
           border: none;
+          padding: 0;
         }
-        
+
         .slider-dot.active {
           background: var(--primary);
-          transform: scale(1.2);
+          transform: scale(1.3);
         }
-        
+
         /* Services */
         .services {
-          padding: 40px 0;
+          padding: 50px 0;
           background: var(--white);
-          border-bottom: 1px solid #eee;
+          border-bottom: 1px solid var(--light-dark);
         }
-        
+
         .services .container {
           display: grid;
-          grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-          gap: 20px;
+          grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+          gap: 30px;
         }
-        
+
         .service {
           display: flex;
           align-items: center;
           gap: 15px;
+          padding: 15px;
+          border-radius: var(--border-radius);
+          transition: var(--transition);
         }
-        
-        .service .icon {
-          font-size: 1.8rem;
-          color: var(--primary);
+
+        .service:hover {
+          background: var(--light);
+          transform: translateY(-5px);
         }
-        
-        .service h3 {
+
+        .service-icon {
+          width: 50px;
+          height: 50px;
+          background: var(--primary-light);
+          color: var(--primary-dark);
+          border-radius: 50%;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          font-size: 1.3rem;
+        }
+
+        .service-content h3 {
           font-size: 1.1rem;
           margin-bottom: 5px;
+          color: var(--dark);
         }
-        
-        .service p {
+
+        .service-content p {
           font-size: 0.9rem;
-          color: var(--gray);
+          color: var(--dark-light);
         }
-        
+
         /* Categories */
         .categories {
-          padding: 60px 0;
+          padding: 70px 0;
           background: var(--white);
         }
-        
+
         .section-title {
-          font-size: 2rem;
+          font-size: 2.2rem;
           text-align: center;
-          margin-bottom: 10px;
+          margin-bottom: 15px;
+          color: var(--dark);
+          position: relative;
+          display: inline-block;
+          left: 50%;
+          transform: translateX(-50%);
         }
-        
+
+        .section-title::after {
+          content: "";
+          position: absolute;
+          bottom: -10px;
+          left: 50%;
+          transform: translateX(-50%);
+          width: 80px;
+          height: 3px;
+          background: var(--primary);
+          border-radius: 3px;
+        }
+
         .section-subtitle {
-          color: var(--gray);
           text-align: center;
-          margin-bottom: 30px;
+          color: var(--dark-light);
+          margin-bottom: 40px;
+          font-size: 1.1rem;
         }
-        
+
         .category-grid {
           display: grid;
           grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
           gap: 20px;
         }
-        
+
         .category-card {
           background: var(--light);
-          border-radius: 10px;
-          padding: 20px;
+          border-radius: var(--border-radius);
+          padding: 25px 15px;
           text-align: center;
-          transition: all 0.3s;
+          transition: var(--transition);
+          cursor: pointer;
         }
-        
+
         .category-card:hover {
-          transform: translateY(-5px);
-          box-shadow: 0 5px 15px rgba(0,0,0,0.1);
           background: var(--primary);
-          color: white;
+          transform: translateY(-5px);
+          box-shadow: var(--shadow-md);
         }
-        
-        .category-card:hover .category-icon {
-          color: white;
+
+        .category-card:hover h3,
+        .category-card:hover p {
+          color: var(--white);
         }
-        
-        .category-icon {
-          font-size: 2rem;
-          color: var(--primary);
-          margin-bottom: 10px;
-        }
-        
+
         .category-card h3 {
           font-size: 1.1rem;
           margin-bottom: 5px;
+          color: var(--dark);
+          transition: var(--transition);
         }
-        
+
         .category-card p {
           font-size: 0.9rem;
-          color: var(--gray);
+          color: var(--dark-light);
+          transition: var(--transition);
         }
-        
-        .category-card:hover p {
-          color: rgba(255,255,255,0.8);
-        }
-        
+
         /* Products */
-        .featured-products, .discount-products {
-          padding: 60px 0;
+        .featured-products,
+        .discount-products {
+          padding: 70px 0;
         }
-        
+
         .featured-products {
           background: var(--light);
         }
-        
+
         .discount-products {
           background: var(--white);
         }
-        
+
         .section-header {
           display: flex;
           justify-content: space-between;
           align-items: center;
           margin-bottom: 30px;
         }
-        
+
         .view-all {
           display: flex;
           align-items: center;
           gap: 5px;
           color: var(--primary);
-          font-weight: bold;
+          font-weight: 600;
+          transition: var(--transition);
         }
-        
+
+        .view-all:hover {
+          color: var(--primary-dark);
+          gap: 8px;
+        }
+
+        .view-all-icon {
+          font-size: 0.8rem;
+        }
+
         .product-grid {
           display: grid;
           grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-          gap: 20px;
+          gap: 25px;
         }
-        
+
         .product-card {
           background: var(--white);
-          border-radius: 10px;
+          border-radius: var(--border-radius);
           overflow: hidden;
-          box-shadow: 0 5px 15px rgba(0,0,0,0.05);
-          transition: all 0.3s;
+          box-shadow: var(--shadow-sm);
+          transition: var(--transition);
           position: relative;
         }
-        
+
         .product-card:hover {
           transform: translateY(-5px);
-          box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+          box-shadow: var(--shadow-md);
         }
-        
+
         .discount-badge {
           position: absolute;
-          top: 10px;
-          left: 10px;
+          top: 15px;
+          left: 15px;
           background: var(--primary);
-          color: white;
+          color: var(--white);
           padding: 5px 10px;
-          border-radius: 5px;
+          border-radius: var(--border-radius-sm);
           font-size: 0.8rem;
           font-weight: bold;
           z-index: 1;
         }
-        
+
         .new-badge {
           position: absolute;
-          top: 10px;
-          right: 10px;
+          top: 15px;
+          right: 15px;
           background: var(--secondary);
-          color: white;
+          color: var(--white);
           padding: 5px 10px;
-          border-radius: 5px;
+          border-radius: var(--border-radius-sm);
           font-size: 0.8rem;
           font-weight: bold;
           z-index: 1;
         }
-        
+
         .product-image {
           height: 250px;
           overflow: hidden;
+          position: relative;
         }
-        
+
         .product-image img {
           width: 100%;
           height: 100%;
           object-fit: cover;
-          transition: transform 0.3s;
+          transition: transform 0.5s ease;
         }
-        
+
         .product-card:hover .product-image img {
           transform: scale(1.05);
         }
-        
+
         .product-info {
-          padding: 15px;
+          padding: 20px;
         }
-        
+
         .product-info h3 {
           font-size: 1rem;
           margin-bottom: 10px;
-          height: 40px;
-          overflow: hidden;
-          display: -webkit-box;
-          -webkit-line-clamp: 2;
-          -webkit-box-orient: vertical;
+          color: var(--dark);
+          font-weight: 600;
         }
-        
+
         .rating {
           display: flex;
           align-items: center;
           gap: 5px;
           margin-bottom: 10px;
-          color: var(--warning);
         }
-        
+
+        .star {
+          color: var(--warning);
+          font-size: 0.9rem;
+        }
+
+        .star.empty {
+          color: var(--light-dark);
+        }
+
         .rating span {
           font-size: 0.8rem;
-          color: var(--gray);
+          color: var(--dark-light);
         }
-        
+
         .price {
+          display: flex;
+          align-items: center;
+          gap: 10px;
           margin-bottom: 15px;
         }
-        
+
         .current-price {
           font-size: 1.2rem;
           font-weight: bold;
           color: var(--primary);
         }
-        
+
         .old-price {
           font-size: 0.9rem;
+          color: var(--dark-light);
           text-decoration: line-through;
-          color: var(--gray);
-          margin-left: 5px;
         }
-        
+
         .add-to-cart {
-          width: 100%;
-          background: var(--primary);
-          color: white;
-          border: none;
-          padding: 10px;
-          border-radius: 5px;
-          cursor: pointer;
           display: flex;
           align-items: center;
           justify-content: center;
-          gap: 5px;
-          transition: all 0.3s;
+          gap: 8px;
+          width: 100%;
+          padding: 10px;
+          background: var(--primary);
+          color: var(--white);
+          border: none;
+          border-radius: var(--border-radius-sm);
+          cursor: pointer;
+          transition: var(--transition);
+          font-weight: 500;
+          font-size: 0.9rem;
         }
-        
+
         .add-to-cart:hover {
           background: var(--primary-dark);
         }
-        
+
+        .cart-icon {
+          font-size: 1rem;
+        }
+
         /* Promo Banner */
         .promo-banner {
-          background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1483985988355-763728e1935b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');
+          background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)),
+            url("https://images.unsplash.com/photo-1523381210434-271e8be1f52b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80");
           background-size: cover;
           background-position: center;
-          color: white;
-          padding: 80px 0;
+          padding: 100px 0;
+          color: var(--white);
           text-align: center;
         }
-        
+
+        .banner-content {
+          max-width: 600px;
+          margin: 0 auto;
+        }
+
         .banner-content h2 {
           font-size: 2.5rem;
-          margin-bottom: 15px;
+          margin-bottom: 20px;
+          line-height: 1.2;
         }
-        
+
         .banner-content p {
           font-size: 1.1rem;
-          margin-bottom: 25px;
-          max-width: 600px;
-          margin-left: auto;
-          margin-right: auto;
+          margin-bottom: 30px;
+          opacity: 0.9;
         }
-        
+
         /* Newsletter */
         .newsletter {
+          padding: 70px 0;
           background: var(--primary);
-          color: white;
-          padding: 60px 0;
+          color: var(--white);
           text-align: center;
         }
-        
-        .newsletter h2 {
+
+        .newsletter-content h2 {
           font-size: 2rem;
           margin-bottom: 15px;
         }
-        
-        .newsletter p {
-          margin-bottom: 30px;
+
+        .newsletter-content p {
           font-size: 1.1rem;
+          margin-bottom: 30px;
+          opacity: 0.9;
         }
-        
-        .newsletter form {
+
+        .newsletter-form {
           display: flex;
           max-width: 500px;
           margin: 0 auto;
         }
-        
-        .newsletter input {
+
+        .newsletter-form input {
           flex: 1;
-          padding: 12px 15px;
+          padding: 15px;
           border: none;
-          border-radius: 5px 0 0 5px;
+          border-radius: var(--border-radius-sm) 0 0 var(--border-radius-sm);
+          font-size: 1rem;
           outline: none;
         }
-        
-        .newsletter button {
+
+        .newsletter-form button {
+          padding: 0 30px;
+          border-radius: 0 var(--border-radius-sm) var(--border-radius-sm) 0;
           background: var(--dark);
-          color: white;
+          color: var(--white);
           border: none;
-          padding: 0 25px;
-          border-radius: 0 5px 5px 0;
           cursor: pointer;
-          transition: background 0.3s;
+          transition: var(--transition);
+          font-weight: 600;
         }
-        
-        .newsletter button:hover {
-          background: #222;
+
+        .newsletter-form button:hover {
+          background: var(--black);
         }
-        
+
         .subscribe-message {
-          margin-top: 15px;
+          margin-top: 20px;
           padding: 10px;
-          background: rgba(255,255,255,0.2);
-          border-radius: 5px;
+          background: var(--success);
+          border-radius: var(--border-radius-sm);
+          animation: fadeIn 0.5s ease;
         }
-        
+
+        @keyframes fadeIn {
+          from {
+            opacity: 0;
+            transform: translateY(10px);
+          }
+          to {
+            opacity: 1;
+            transform: translateY(0);
+          }
+        }
+
         /* Footer */
         .footer {
           background: var(--dark);
-          color: white;
-          padding: 60px 0 0;
+          color: var(--white);
+          padding: 70px 0 0;
         }
-        
+
         .footer-grid {
           display: grid;
           grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-          gap: 30px;
-          margin-bottom: 40px;
+          gap: 40px;
+          margin-bottom: 50px;
         }
-        
+
         .footer-col h3 {
-          font-size: 1.2rem;
+          font-size: 1.3rem;
           margin-bottom: 20px;
           position: relative;
           padding-bottom: 10px;
         }
-        
+
         .footer-col h3::after {
-          content: '';
+          content: "";
           position: absolute;
-          left: 0;
           bottom: 0;
+          left: 0;
           width: 50px;
           height: 2px;
           background: var(--primary);
         }
-        
+
         .footer-col ul {
           list-style: none;
         }
-        
+
         .footer-col li {
           margin-bottom: 10px;
         }
-        
+
         .footer-col a {
-          transition: color 0.3s;
-          font-size: 0.9rem;
-          color: rgba(255,255,255,0.7);
+          color: rgba(255, 255, 255, 0.7);
+          transition: var(--transition);
+          font-size: 0.95rem;
         }
-        
+
         .footer-col a:hover {
-          color: var(--primary);
+          color: var(--white);
+          padding-left: 5px;
         }
-        
+
         .social-links {
           display: flex;
           gap: 15px;
           margin-bottom: 30px;
         }
-        
+
         .social-links a {
           display: flex;
           align-items: center;
           justify-content: center;
-          width: 35px;
-          height: 35px;
-          background: rgba(255,255,255,0.1);
+          width: 40px;
+          height: 40px;
+          background: rgba(255, 255, 255, 0.1);
           border-radius: 50%;
-          transition: all 0.3s;
+          color: var(--white);
+          transition: var(--transition);
+          font-size: 1rem;
         }
-        
+
         .social-links a:hover {
           background: var(--primary);
           transform: translateY(-3px);
         }
-        
+
         .payment-methods {
           display: flex;
           gap: 15px;
-          font-size: 1.5rem;
-          color: rgba(255,255,255,0.7);
-          margin-bottom: 30px;
+          font-size: 1.8rem;
+          color: rgba(255, 255, 255, 0.7);
         }
-        
+
         .contact p {
-          margin-bottom: 10px;
           display: flex;
           align-items: center;
           gap: 10px;
-          font-size: 0.9rem;
+          margin-bottom: 15px;
+          color: rgba(255, 255, 255, 0.7);
         }
-        
+
+        .contact-icon {
+          color: var(--primary);
+          font-size: 1.1rem;
+        }
+
         .footer-bottom {
-          border-top: 1px solid rgba(255,255,255,0.1);
+          border-top: 1px solid rgba(255, 255, 255, 0.1);
           padding: 20px 0;
           text-align: center;
-          font-size: 0.8rem;
-          color: rgba(255,255,255,0.5);
+          color: rgba(255, 255, 255, 0.5);
+          font-size: 0.9rem;
         }
-        
+
         /* Responsive */
         @media (max-width: 992px) {
+          .nav-links {
+            gap: 15px;
+          }
+
+          .search-bar input {
+            min-width: 150px;
+          }
+
           .hero-slider {
             height: 400px;
           }
-          
+
           .slide-content {
             left: 5%;
             max-width: 400px;
           }
-          
+
           .slide-content h2 {
             font-size: 2rem;
           }
-
-          .auth-links {
-            display: none;
-          }
         }
-        
+
         @media (max-width: 768px) {
           .top-bar .container {
             flex-direction: column;
             gap: 10px;
           }
-          
+
+          .top-message {
+            justify-content: center;
+          }
+
+          .top-links {
+            flex-wrap: wrap;
+            justify-content: center;
+          }
+
+          .auth-links {
+            margin-left: 0;
+          }
+
           .header .container {
             flex-wrap: wrap;
+            gap: 15px;
           }
-          
+
           .logo {
             order: 1;
           }
-          
+
           .header-actions {
-            order: 2;
-            margin-left: auto;
-          }
-          
-          .nav-links {
             order: 3;
             width: 100%;
-            flex-direction: column;
-            background: var(--white);
-            position: absolute;
-            top: 100%;
-            left: 0;
-            padding: 20px;
-            box-shadow: 0 10px 15px rgba(0,0,0,0.1);
-            max-height: 0;
-            overflow: hidden;
-            transition: max-height 0.3s ease;
+            justify-content: space-between;
           }
-          
-          .nav-links.show {
-            max-height: 500px;
-          }
-          
-          .mobile-menu-toggle {
-            display: block;
-          }
-          
-          .search-bar {
+
+          .nav-links {
+            order: 2;
+            width: 100%;
             display: none;
           }
-          
+
+          .nav-links.show {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid var(--light-dark);
+          }
+
+          .mobile-menu-toggle {
+            display: block;
+            order: 2;
+          }
+
           .hero-slider {
             height: 350px;
           }
-          
+
           .slide-content {
-            position: static;
-            transform: none;
-            max-width: 100%;
-            background: rgba(0,0,0,0.7);
-            margin: 20px;
-            padding: 20px;
+            left: 50%;
+            transform: translateX(-50%) translateY(-50%);
+            width: 90%;
+            text-align: center;
+            backdrop-filter: none;
+            background: rgba(0, 0, 0, 0.7);
           }
-          
-          .slide-content h2 {
-            font-size: 1.5rem;
-          }
-          
+
           .services .container {
             grid-template-columns: repeat(2, 1fr);
           }
-          
+
           .category-grid {
-            grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            grid-template-columns: repeat(3, 1fr);
           }
-          
-          .product-grid {
-            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+
+          .banner-content h2 {
+            font-size: 2rem;
           }
-          
-          .newsletter form {
+
+          .newsletter-form {
             flex-direction: column;
+            gap: 10px;
           }
-          
-          .newsletter input,
-          .newsletter button {
-            border-radius: 5px;
-          }
-          
-          .newsletter input {
-            margin-bottom: 10px;
+
+          .newsletter-form input,
+          .newsletter-form button {
+            border-radius: var(--border-radius-sm);
           }
         }
-        
+
         @media (max-width: 576px) {
           .hero-slider {
             height: 300px;
           }
-          
+
+          .slide-content h2 {
+            font-size: 1.5rem;
+          }
+
+          .slide-content p {
+            font-size: 1rem;
+          }
+
+          .btn {
+            padding: 10px 20px;
+          }
+
           .services .container {
             grid-template-columns: 1fr;
           }
-          
+
           .category-grid {
-            grid-template-columns: repeat(3, 1fr);
+            grid-template-columns: repeat(2, 1fr);
           }
-          
+
           .product-grid {
-            grid-template-columns: 1fr 1fr;
+            grid-template-columns: 1fr;
           }
-          
-          .section-header {
-            flex-direction: column;
-            align-items: flex-start;
-            gap: 10px;
-          }
-          
-          .banner-content h2 {
+
+          .section-title {
             font-size: 1.8rem;
+          }
+
+          .footer-grid {
+            grid-template-columns: 1fr;
+          }
+
+          .logo-img {
+            height: 30px;
           }
         }
       `}</style>
@@ -1566,4 +1738,4 @@ const ModernMagaza = () => {
   );
 };
 
-export default ModernMagaza;
+export default Home;

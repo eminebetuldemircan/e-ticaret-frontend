@@ -1,411 +1,451 @@
-import React from 'react';
-import { FaChevronLeft, FaShoppingBag, FaShieldAlt, FaLock, FaUserShield, FaDatabase } from 'react-icons/fa';
+import React, { useState } from 'react';
+import { 
+  FaChevronLeft,
+  FaShoppingBag,
+  FaShieldAlt,
+  FaLock,
+  FaUserShield,
+  FaDatabase,
+  FaPhone,
+  FaChevronDown,
+  FaEnvelope
+} from 'react-icons/fa';
 import { Link } from 'react-router-dom';
 
 const PrivacyPolicy = () => {
+  const [expandedCard, setExpandedCard] = useState(null);
+
+  const privacySections = [
+    {
+      id: 'data-collection',
+      title: 'Veri Toplama',
+      icon: <FaLock />,
+      description: 'Hangi verileri topluyoruz ve neden?',
+      details: [
+        "Yalnızca hizmetlerimizi sunmak ve iyileştirmek için gerekli olan minimum düzeyde kişisel veri topluyoruz",
+        "Topladığımız veriler; isim, e-posta, adres ve ödeme bilgilerinizle sınırlıdır",
+        "Web sitesi kullanım analizleri için anonim veriler toplanabilir"
+      ]
+    },
+    {
+      id: 'data-usage',
+      title: 'Veri Kullanımı',
+      icon: <FaUserShield />,
+      description: 'Toplanan veriler nasıl kullanılıyor?',
+      details: [
+        "Sipariş işleme ve müşteri desteği sağlama amaçlı kullanım",
+        "Hizmet kalitesini artırma ve kişiselleştirilmiş deneyim sunma",
+        "Verileriniz asla üçüncü taraflarla izinsiz paylaşılmaz",
+        "Pazarlama iletişimleri yalnızca izin verdiğiniz durumlarda gönderilir"
+      ]
+    },
+    {
+      id: 'data-security',
+      title: 'Veri Güvenliği',
+      icon: <FaDatabase />,
+      description: 'Verileriniz nasıl korunuyor?',
+      details: [
+        "256-bit SSL şifreleme ve güvenli sunucular kullanıyoruz",
+        "Düzenli güvenlik denetimleri ve güncellemeler yapıyoruz",
+        "Çalışanlarımız gizlilik eğitimleri alır ve sıkı erişim kontrolleri uygulanır",
+        "Veri ihlali durumunda 72 saat içinde bildirim yükümlülüğümüz vardır"
+      ]
+    }
+  ];
+
+  const faqItems = [
+    {
+      question: "Kişisel verilerimi nasıl güncelleyebilirim?",
+      answer: "'Hesabım' bölümünden kişisel bilgilerinizi güncelleyebilir veya müşteri hizmetlerimizle iletişime geçebilirsiniz."
+    },
+    {
+      question: "Verilerimin silinmesini nasıl talep edebilirim?",
+      answer: "kvkk@modernmagaza.com adresine e-posta göndererek verilerinizin silinmesini talep edebilirsiniz. Yasal saklama yükümlülükleri dışında verileriniz silinecektir."
+    },
+    {
+      question: "Çerezleri nasıl yönetebilirim?",
+      answer: "Tarayıcınızın ayarlar bölümünden çerez tercihlerinizi düzenleyebilirsiniz. Ancak bazı çerezleri devre dışı bırakmanın site işlevselliğini etkileyebileceğini unutmayın."
+    }
+  ];
+
+  const toggleCard = (id) => {
+    setExpandedCard(expandedCard === id ? null : id);
+  };
+
   return (
     <div className="privacy-page">
-      {/* Hero Banner */}
-      <section className="hero-banner">
-        <div className="container">
-          <nav className="page-nav">
-            <Link to="/" className="logo">
-              <FaShoppingBag className="icon" />
-              <span>ModernMağaza</span>
-            </Link>
-            <Link to="/" className="back-button">
-              <FaChevronLeft className="icon" />
-              <span>Ana Sayfa</span>
-            </Link>
-          </nav>
-
-          <div className="hero-content">
-            <div className="hero-icon">
-              <FaShieldAlt />
+      <div className="privacy-container">
+        <div className="privacy-header">
+          <div className="logo-container">
+            <div className="logo-icon">
+              <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect width="48" height="48" rx="8" fill="#8A68A8"/>
+                <path d="M24 16C20.69 16 18 18.69 18 22V24H30V22C30 18.69 27.31 16 24 16Z" fill="#F7F7F7"/>
+                <path d="M28 26H20V32C20 34.21 21.79 36 24 36C26.21 36 28 34.21 28 32V26Z" fill="#F7F7F7"/>
+              </svg>
             </div>
-            <h1>Gizlilik Politikası</h1>
-            <p className="subtitle">Kişisel verilerinizin güvenliği bizim için önemlidir</p>
+            <h1>Modern Mağaza</h1>
+          </div>
+          <h2>Gizlilik Politikası</h2>
+          <p className="subtitle">Kişisel verilerinizin güvenliği bizim için önemlidir</p>
+        </div>
+        
+        <div className="security-info-box">
+          <FaShieldAlt className="security-icon" />
+          <h3>Veri Güvenliği Taahhüdümüz</h3>
+          <p>Modern Mağaza olarak, kişisel verilerinizin güvenliğini en üst düzeyde tutmak için teknolojik ve idari tüm önlemleri alıyoruz. 6698 sayılı KVKK'ya tam uyum sağlıyoruz.</p>
+        </div>
+        
+        <div className="privacy-sections">
+          {privacySections.map(section => (
+            <div 
+              key={section.id} 
+              className={`privacy-card ${expandedCard === section.id ? 'expanded' : ''}`}
+              onClick={() => toggleCard(section.id)}
+            >
+              <div className="card-header">
+                <span className="card-icon">{section.icon}</span>
+                <div className="card-title">
+                  <h3>{section.title}</h3>
+                  <p>{section.description}</p>
+                </div>
+                <FaChevronDown className={`arrow-icon ${expandedCard === section.id ? 'rotated' : ''}`} />
+              </div>
+              
+              <div className="card-details">
+                <ul>
+                  {section.details.map((detail, index) => (
+                    <li key={index}>{detail}</li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          ))}
+        </div>
+        
+        <div className="policy-details">
+          <h3 className="policy-title">KVKK Kapsamında Haklarınız</h3>
+          <div className="policy-section">
+            <p>
+              6698 sayılı Kişisel Verilerin Korunması Kanunu'nun 11. maddesi uyarınca:
+            </p>
+            <ul className="policy-list">
+              <li>Kişisel verilerinizin işlenip işlenmediğini öğrenme</li>
+              <li>İşlenmişse buna ilişkin bilgi talep etme</li>
+              <li>İşlenme amacını ve amacına uygun kullanılıp kullanılmadığını öğrenme</li>
+              <li>Yurt içinde veya yurt dışında aktarıldığı üçüncü kişileri bilme</li>
+              <li>Eksik veya yanlış işlenmiş olması durumunda düzeltilmesini isteme</li>
+              <li>Kanunda öngörülen şartlar çerçevesinde silinmesini veya yok edilmesini isteme</li>
+            </ul>
+            <p>
+              Bu haklarınızı kullanmak için <a href="mailto:kvkk@modernmagaza.com">kvkk@modernmagaza.com</a> adresine kimliğinizi doğrulayıcı belgelerle birlikte başvurabilirsiniz.
+            </p>
           </div>
         </div>
-      </section>
-
-      {/* Main Content */}
-      <main className="main-content">
-        <div className="container">
-          {/* Privacy Content */}
-          <section className="privacy-content">
-            <div className="section-header">
-              <h2>Veri Güvenliği Politikamız</h2>
-              <p className="section-description">
-                ModernMağaza olarak, gizliliğinize ve kişisel verilerinizin korunmasına büyük önem veriyoruz.
-              </p>
-            </div>
-
-            <div className="privacy-features">
-              <div className="feature-card">
-                <div className="feature-icon">
-                  <FaLock />
+        
+        <div className="faq-section">
+          <h3>Sıkça Sorulan Sorular</h3>
+          <div className="faq-list">
+            {faqItems.map((item, index) => (
+              <div 
+                key={index} 
+                className={`faq-item ${expandedCard === `faq-${index}` ? 'active' : ''}`}
+                onClick={() => toggleCard(`faq-${index}`)}
+              >
+                <div className="faq-question">
+                  <h4>{item.question}</h4>
+                  <FaChevronDown className="arrow-icon" />
                 </div>
-                <h3>Veri Toplama</h3>
-                <p>
-                  Yalnızca hizmetlerimizi sunmak ve iyileştirmek için gerekli olan minimum düzeyde kişisel veri topluyoruz.
-                  Topladığımız veriler; isim, e-posta, adres ve ödeme bilgilerinizle sınırlıdır.
-                </p>
-              </div>
-              
-              <div className="feature-card">
-                <div className="feature-icon">
-                  <FaUserShield />
+                <div className="faq-answer">
+                  <p>{item.answer}</p>
                 </div>
-                <h3>Veri Kullanımı</h3>
-                <p>
-                  Toplanan veriler yalnızca sipariş işleme, müşteri desteği sağlama ve hizmet kalitemizi artırma
-                  amaçlarıyla kullanılır. Verileriniz asla üçüncü taraflarla izinsiz paylaşılmaz.
-                </p>
               </div>
-              
-              <div className="feature-card">
-                <div className="feature-icon">
-                  <FaDatabase />
-                </div>
-                <h3>Veri Saklama</h3>
-                <p>
-                  Verileriniz yasal zorunluluklar dışında yalnızca gerekli olduğu sürece saklanır. 256-bit SSL
-                  şifreleme ve güvenli sunucular kullanarak verilerinizi koruyoruz.
-                </p>
-              </div>
-            </div>
-
-            {/* Policy Details */}
-            <div className="policy-details">
-              <h3 className="policy-title">Detaylı Gizlilik Politikası</h3>
-              
-              <div className="policy-section">
-                <h4>1. Kişisel Verilerin İşlenmesi</h4>
-                <p>
-                  6698 sayılı Kişisel Verilerin Korunması Kanunu ("KVKK") uyarınca, kişisel verileriniz ModernMağaza
-                  tarafından işlenmektedir. Veri sorumlusu olarak, verileriniz yalnızca belirtilen amaçlar doğrultusunda
-                  ve yasal sınırlar içinde işlenir.
-                </p>
-              </div>
-              
-              <div className="policy-section">
-                <h4>2. Çerez Politikası</h4>
-                <p>
-                  Web sitemiz, kullanıcı deneyimini iyileştirmek için çerezler (cookies) kullanmaktadır. Çerezler,
-                  tarayıcınız aracılığıyla cihazınızda depolanan küçük metin dosyalarıdır. Çerez tercihlerinizi tarayıcı
-                  ayarlarınızdan yönetebilirsiniz.
-                </p>
-              </div>
-              
-              <div className="policy-section">
-                <h4>3. Veri Paylaşımı</h4>
-                <p>
-                  Kişisel verileriniz yalnızca yasal zorunluluklar ve hizmet sağlayıcılarımızla sınırlı olarak
-                  paylaşılır. Ödeme işlemleri için bankalar ve ödeme kuruluşlarıyla, kargo süreçleri için lojistik
-                  firmalarıyla veri paylaşımı yapılmaktadır.
-                </p>
-              </div>
-              
-              <div className="policy-section">
-                <h4>4. Haklarınız</h4>
-                <p>
-                  KVKK'nın 11. maddesi uyarınca, kişisel verilerinizle ilgili olarak;
-                </p>
-                <ul className="policy-list">
-                  <li>Bilgi talep etme</li>
-                  <li>Erişim sağlama</li>
-                  <li>Düzeltme yaptırma</li>
-                  <li>Silinmesini isteme</li>
-                  <li>İşlenmesini kısıtlama</li>
-                  <li>İtiraz etme</li>
-                  <li>Otomatik sistemlerle işlenmesine itiraz</li>
-                </ul>
-                <p>
-                  haklarına sahipsiniz. Bu haklarınızı kullanmak için <a href="mailto:kvkk@modernmagaza.com">kvkk@modernmagaza.com</a> adresine e-posta gönderebilirsiniz.
-                </p>
-              </div>
-              
-              <div className="policy-section">
-                <h4>5. Politika Değişiklikleri</h4>
-                <p>
-                  Gizlilik politikamız, yasal düzenlemeler ve iş süreçlerimizdeki değişiklikler doğrultusunda
-                  güncellenebilir. Güncel politika her zaman web sitemizde yayınlanacaktır.
-                </p>
-              </div>
-              
-              <div className="policy-section">
-                <h4>6. İletişim</h4>
-                <p>
-                  Gizlilik politikamızla ilgili her türlü soru ve görüşleriniz için <a href="mailto:bilgi@modernmagaza.com">bilgi@modernmagaza.com</a> adresinden bize ulaşabilirsiniz.
-                </p>
-                <p className="policy-date">
-                  Son güncellenme tarihi: 15 Haziran 2023
-                </p>
-              </div>
-            </div>
-          </section>
+            ))}
+          </div>
         </div>
-      </main>
+        
+        <div className="support-section">
+          <div className="support-content">
+            <h3>Daha Fazla Bilgi İçin</h3>
+            <p>Gizlilik politikamızla ilgili sorularınız için iletişime geçin</p>
+            <div className="support-actions">
+              <a href="mailto:kvkk@modernmagaza.com" className="support-btn email">
+                <FaEnvelope /> E-posta Gönder
+              </a>
+              <a href="tel:+908502550645" className="support-btn phone">
+                <FaPhone /> 0850 255 06 45
+              </a>
+            </div>
+          </div>
+        </div>
+        
+        <div className="privacy-footer">
+          <Link to="/" className="back-link">
+            <FaChevronLeft /> Ana Sayfaya Dön
+          </Link>
+          <div className="footer-links">
+            <Link to="/kullanim-kosullari">Kullanım Koşulları</Link>
+            <Link to="/gizlilik-politikasi">Gizlilik Politikası</Link>
+            <Link to="/hakkimizda">Hakkımızda</Link>
+          </div>
+        </div>
+      </div>
 
-      {/* CSS Styles */}
       <style jsx>{`
+        :root {
+          --primary: #8a68a8;
+          --primary-light: #f3eef8;
+          --primary-dark: #7a5a96;
+          --white: #ffffff;
+          --light: #f9f9f9;
+          --gray: #6b7280;
+          --dark: #2d3748;
+          --border: #e2e8f0;
+          --shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+          --transition: all 0.3s ease;
+        }
+        
         .privacy-page {
-          font-family: 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-          color: #2d3748;
-          line-height: 1.6;
+          min-height: 100vh;
+          display: flex;
+          justify-content: center;
+          background-color: var(--light);
+          padding: 40px 20px;
+          font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         }
         
-        .container {
-          max-width: 1200px;
-          margin: 0 auto;
-          padding: 0 20px;
-        }
-        
-        /* Hero Banner Styles */
-        .hero-banner {
-          background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
-          color: white;
-          padding: 20px 0 100px;
-          position: relative;
+        .privacy-container {
+          background: var(--white);
+          border-radius: 16px;
+          box-shadow: var(--shadow);
+          width: 100%;
+          max-width: 900px;
           overflow: hidden;
         }
         
-        .hero-banner::after {
-          content: '';
-          position: absolute;
-          bottom: -50px;
-          left: 0;
-          right: 0;
-          height: 100px;
-          background: white;
-          transform: skewY(-3deg);
-          z-index: 1;
-        }
-        
-        .page-nav {
-          display: flex;
-          justify-content: space-between;
-          align-items: center;
-          padding: 15px 0;
-          margin-bottom: 40px;
-        }
-        
-        .logo {
-          display: flex;
-          align-items: center;
-          font-size: 24px;
-          font-weight: 700;
+        .privacy-header {
+          background: linear-gradient(135deg, var(--primary), var(--primary-dark));
           color: white;
-          text-decoration: none;
-        }
-        
-        .logo .icon {
-          margin-right: 10px;
-          font-size: 28px;
-        }
-        
-        .back-button {
-          display: flex;
-          align-items: center;
-          color: white;
-          text-decoration: none;
-          font-weight: 500;
-          padding: 10px 20px;
-          border-radius: 50px;
-          transition: all 0.3s ease;
-          background: rgba(255, 255, 255, 0.15);
-        }
-        
-        .back-button:hover {
-          background: rgba(255, 255, 255, 0.25);
-        }
-        
-        .back-button .icon {
-          margin-right: 8px;
-          font-size: 16px;
-        }
-        
-        .hero-content {
+          padding: 40px;
           text-align: center;
-          padding: 40px 0;
           position: relative;
-          z-index: 2;
         }
         
-        .hero-icon {
-          display: inline-flex;
-          justify-content: center;
+        .logo-container {
+          display: flex;
           align-items: center;
-          width: 80px;
-          height: 80px;
-          background: rgba(255, 255, 255, 0.2);
-          border-radius: 50%;
-          margin-bottom: 25px;
-          font-size: 32px;
+          justify-content: center;
+          gap: 15px;
+          margin-bottom: 20px;
         }
         
-        .hero-content h1 {
-          font-size: 42px;
-          font-weight: 800;
-          margin-bottom: 15px;
-          line-height: 1.2;
+        .logo-icon {
+          width: 50px;
+          height: 50px;
+        }
+        
+        .privacy-header h1 {
+          font-size: 2rem;
+          font-weight: 700;
+          margin: 0;
+        }
+        
+        .privacy-header h2 {
+          font-size: 2.2rem;
+          font-weight: 700;
+          margin: 10px 0;
         }
         
         .subtitle {
-          font-size: 20px;
+          font-size: 1.1rem;
           opacity: 0.9;
-          max-width: 600px;
-          margin: 0 auto;
-          font-weight: 300;
+          margin: 0;
         }
         
-        /* Main Content Styles */
-        .main-content {
-          padding: 80px 0;
-          background: white;
-          position: relative;
-          z-index: 2;
-        }
-        
-        .section-header {
+        .security-info-box {
+          background: var(--primary-light);
+          border-radius: 10px;
+          padding: 25px;
+          margin: 30px;
           text-align: center;
-          margin-bottom: 60px;
-          max-width: 800px;
-          margin-left: auto;
-          margin-right: auto;
+          border: 1px solid rgba(138, 104, 168, 0.2);
         }
         
-        .section-header h2 {
-          font-size: 36px;
-          font-weight: 700;
+        .security-icon {
+          font-size: 2.5rem;
+          color: var(--primary);
           margin-bottom: 15px;
-          color: #2d3748;
-          position: relative;
-          display: inline-block;
         }
         
-        .section-header h2::after {
-          content: '';
-          position: absolute;
-          bottom: -10px;
-          left: 50%;
-          transform: translateX(-50%);
-          width: 80px;
-          height: 4px;
-          background: linear-gradient(to right, #6a11cb, #2575fc);
-          border-radius: 2px;
+        .security-info-box h3 {
+          font-size: 1.3rem;
+          margin: 0 0 15px 0;
+          color: var(--dark);
         }
         
-        .section-description {
-          font-size: 18px;
-          color: #4a5568;
-          line-height: 1.8;
+        .security-info-box p {
+          font-size: 1rem;
+          color: var(--gray);
+          margin: 0;
+          line-height: 1.6;
         }
         
-        /* Privacy Features Styles */
-        .privacy-features {
-          display: grid;
-          grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-          gap: 30px;
-          margin: 60px 0;
+        .privacy-sections {
+          padding: 0 30px;
+          margin-bottom: 30px;
         }
         
-        .feature-card {
-          background: white;
-          border-radius: 12px;
-          padding: 40px 30px;
-          box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
-          border: 1px solid #edf2f7;
-          transition: transform 0.3s ease, box-shadow 0.3s ease;
+        .privacy-card {
+          border: 1px solid var(--border);
+          border-radius: 10px;
+          margin-bottom: 15px;
+          overflow: hidden;
+          transition: var(--transition);
+          box-shadow: 0 2px 5px rgba(0,0,0,0.03);
         }
         
-        .feature-card:hover {
-          transform: translateY(-5px);
-          box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+        .privacy-card:hover {
+          border-color: var(--primary);
+          box-shadow: 0 5px 15px rgba(138, 104, 168, 0.1);
         }
         
-        .feature-icon {
-          width: 70px;
-          height: 70px;
-          margin: 0 auto 25px;
+        .privacy-card.expanded {
+          border-color: var(--primary);
+          box-shadow: 0 5px 15px rgba(138, 104, 168, 0.15);
+        }
+        
+        .card-header {
           display: flex;
           align-items: center;
-          justify-content: center;
-          background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
-          color: white;
-          border-radius: 50%;
-          font-size: 30px;
+          padding: 20px;
+          cursor: pointer;
+          background-color: var(--white);
         }
         
-        .feature-card h3 {
-          font-size: 22px;
-          margin-bottom: 15px;
-          color: #2d3748;
-          text-align: center;
+        .card-icon {
+          font-size: 1.5rem;
+          color: var(--primary);
+          margin-right: 15px;
+          min-width: 30px;
         }
         
-        .feature-card p {
-          color: #4a5568;
-          font-size: 16px;
-          line-height: 1.7;
+        .card-title {
+          flex: 1;
+          text-align: left;
         }
         
-        /* Policy Details Styles */
+        .card-title h3 {
+          font-size: 1.2rem;
+          margin: 0 0 5px 0;
+          color: var(--dark);
+        }
+        
+        .card-title p {
+          font-size: 0.9rem;
+          margin: 0;
+          color: var(--gray);
+        }
+        
+        .arrow-icon {
+          font-size: 1.1rem;
+          color: var(--gray);
+          transition: var(--transition);
+        }
+        
+        .arrow-icon.rotated {
+          transform: rotate(180deg);
+          color: var(--primary);
+        }
+        
+        .card-details {
+          max-height: 0;
+          overflow: hidden;
+          transition: max-height 0.3s ease;
+          background-color: var(--light);
+        }
+        
+        .privacy-card.expanded .card-details {
+          max-height: 500px;
+          padding: 20px;
+          border-top: 1px solid var(--border);
+        }
+        
+        .card-details ul {
+          margin: 0;
+          padding-left: 20px;
+        }
+        
+        .card-details li {
+          margin-bottom: 10px;
+          font-size: 0.95rem;
+          color: var(--dark);
+          line-height: 1.6;
+        }
+        
         .policy-details {
-          max-width: 900px;
-          margin: 80px auto 0;
+          margin: 40px 30px;
         }
         
         .policy-title {
-          font-size: 28px;
-          margin-bottom: 40px;
-          color: #2d3748;
+          font-size: 1.5rem;
+          margin-bottom: 20px;
+          color: var(--dark);
           text-align: center;
           position: relative;
+          padding-bottom: 10px;
         }
         
-        .policy-title::after {
+        .policy-title:after {
           content: '';
           position: absolute;
-          bottom: -15px;
+          bottom: 0;
           left: 50%;
           transform: translateX(-50%);
-          width: 100px;
-          height: 4px;
-          background: linear-gradient(to right, #6a11cb, #2575fc);
-          border-radius: 2px;
+          width: 80px;
+          height: 3px;
+          background: var(--primary);
         }
         
         .policy-section {
-          margin-bottom: 40px;
-        }
-        
-        .policy-section h4 {
-          font-size: 20px;
-          margin-bottom: 15px;
-          color: #2d3748;
+          background: var(--primary-light);
+          padding: 25px;
+          border-radius: 10px;
+          margin-bottom: 20px;
         }
         
         .policy-section p {
-          color: #4a5568;
-          font-size: 16px;
-          line-height: 1.8;
+          font-size: 1rem;
+          color: var(--dark);
+          line-height: 1.6;
           margin-bottom: 15px;
         }
         
         .policy-list {
           margin: 20px 0;
           padding-left: 20px;
-          color: #4a5568;
         }
         
         .policy-list li {
           margin-bottom: 10px;
+          font-size: 0.95rem;
+          color: var(--dark);
+          position: relative;
+          padding-left: 25px;
+        }
+        
+        .policy-list li:before {
+          content: '';
+          position: absolute;
+          left: 0;
+          top: 8px;
+          width: 8px;
+          height: 8px;
+          border-radius: 50%;
+          background: var(--primary);
         }
         
         .policy-section a {
-          color: #6a11cb;
+          color: var(--primary);
           text-decoration: none;
           font-weight: 500;
         }
@@ -414,35 +454,232 @@ const PrivacyPolicy = () => {
           text-decoration: underline;
         }
         
-        .policy-date {
-          font-style: italic;
-          color: #718096;
+        .faq-section {
+          margin: 40px 30px;
         }
         
-        /* Responsive Styles */
+        .faq-section h3 {
+          font-size: 1.5rem;
+          margin-bottom: 20px;
+          color: var(--dark);
+          text-align: center;
+          position: relative;
+          padding-bottom: 10px;
+        }
+        
+        .faq-section h3:after {
+          content: '';
+          position: absolute;
+          bottom: 0;
+          left: 50%;
+          transform: translateX(-50%);
+          width: 80px;
+          height: 3px;
+          background: var(--primary);
+        }
+        
+        .faq-list {
+          border: 1px solid var(--border);
+          border-radius: 10px;
+          overflow: hidden;
+        }
+        
+        .faq-item {
+          padding: 20px;
+          border-bottom: 1px solid var(--border);
+          cursor: pointer;
+          transition: var(--transition);
+        }
+        
+        .faq-item:last-child {
+          border-bottom: none;
+        }
+        
+        .faq-item:hover {
+          background-color: var(--primary-light);
+        }
+        
+        .faq-item.active {
+          background-color: var(--primary-light);
+        }
+        
+        .faq-question {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+        }
+        
+        .faq-question h4 {
+          font-size: 1.1rem;
+          margin: 0;
+          flex: 1;
+          color: var(--dark);
+        }
+        
+        .faq-answer {
+          max-height: 0;
+          overflow: hidden;
+          transition: max-height 0.3s ease;
+        }
+        
+        .faq-item.active .faq-answer {
+          max-height: 500px;
+          padding-top: 15px;
+        }
+        
+        .faq-answer p {
+          margin: 0;
+          font-size: 0.95rem;
+          color: var(--gray);
+          line-height: 1.6;
+        }
+        
+        .support-section {
+          background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+          color: white;
+          padding: 40px;
+          margin: 40px 30px 30px;
+          border-radius: 15px;
+          text-align: center;
+        }
+        
+        .support-content h3 {
+          font-size: 1.8rem;
+          margin-bottom: 15px;
+        }
+        
+        .support-content p {
+          font-size: 1.1rem;
+          opacity: 0.9;
+          max-width: 700px;
+          margin: 0 auto 25px;
+        }
+        
+        .support-actions {
+          display: flex;
+          justify-content: center;
+          gap: 20px;
+          flex-wrap: wrap;
+        }
+        
+        .support-btn {
+          padding: 15px 30px;
+          border-radius: 8px;
+          font-weight: 600;
+          text-decoration: none;
+          transition: var(--transition);
+          display: flex;
+          align-items: center;
+          gap: 10px;
+        }
+        
+        .support-btn.phone {
+          background: white;
+          color: var(--primary);
+        }
+        
+        .support-btn.email {
+          background: transparent;
+          color: white;
+          border: 2px solid white;
+        }
+        
+        .support-btn:hover {
+          transform: translateY(-3px);
+          box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .privacy-footer {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          padding: 20px 40px;
+          border-top: 1px solid var(--border);
+        }
+        
+        .back-link {
+          display: flex;
+          align-items: center;
+          gap: 8px;
+          color: var(--primary);
+          font-weight: 500;
+          text-decoration: none;
+          transition: var(--transition);
+        }
+        
+        .back-link:hover {
+          color: var(--primary-dark);
+          text-decoration: underline;
+        }
+        
+        .footer-links {
+          display: flex;
+          gap: 20px;
+        }
+        
+        .footer-links a {
+          color: var(--gray);
+          text-decoration: none;
+          transition: var(--transition);
+        }
+        
+        .footer-links a:hover {
+          color: var(--primary);
+        }
+        
         @media (max-width: 768px) {
-          .hero-content h1 {
-            font-size: 32px;
-          }
-          
-          .subtitle {
-            font-size: 18px;
-          }
-          
-          .section-header h2 {
-            font-size: 28px;
-          }
-          
-          .privacy-features {
-            grid-template-columns: 1fr;
-          }
-          
-          .feature-card {
+          .privacy-header {
             padding: 30px 20px;
           }
           
-          .policy-title {
-            font-size: 24px;
+          .privacy-header h2 {
+            font-size: 1.8rem;
+          }
+          
+          .security-info-box {
+            margin: 20px;
+          }
+          
+          .privacy-sections {
+            padding: 0 20px;
+          }
+          
+          .policy-details, .faq-section {
+            margin: 30px 20px;
+          }
+          
+          .support-section {
+            margin: 30px 20px 20px;
+            padding: 30px 20px;
+          }
+          
+          .support-actions {
+            flex-direction: column;
+            gap: 15px;
+          }
+          
+          .support-btn {
+            justify-content: center;
+          }
+          
+          .privacy-footer {
+            padding: 20px;
+            flex-direction: column;
+            gap: 15px;
+          }
+        }
+        
+        @media (max-width: 576px) {
+          .privacy-header h2 {
+            font-size: 1.5rem;
+          }
+          
+          .card-header {
+            padding: 15px;
+          }
+          
+          .card-title h3 {
+            font-size: 1.1rem;
           }
         }
       `}</style>

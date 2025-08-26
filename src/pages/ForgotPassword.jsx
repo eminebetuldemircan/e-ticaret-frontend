@@ -1,21 +1,21 @@
 import React, { useState } from 'react';
-import { FaEnvelope, FaChevronLeft, FaShoppingBag, FaCheck } from 'react-icons/fa';
+import { FaEnvelope, FaChevronLeft, FaCheck } from 'react-icons/fa';
 import { Link } from 'react-router-dom';
 
 const ForgotPassword = () => {
   const [email, setEmail] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState('');
-  const [success, setSuccess] = useState(false);
+  const [isSuccess, setIsSuccess] = useState(false);
 
   const handleSubmit = (e) => {
     e.preventDefault();
     setIsLoading(true);
     setError('');
-
+    
     setTimeout(() => {
       if (email) {
-        setSuccess(true);
+        setIsSuccess(true);
       } else {
         setError('Lütfen e-posta adresinizi giriniz.');
       }
@@ -23,280 +23,172 @@ const ForgotPassword = () => {
     }, 1500);
   };
 
-  if (success) {
+  if (isSuccess) {
     return (
-      <div className="login-page">
-        <header className="header-fullwidth">
-          <div className="header-container">
-            <div className="logo">
-              <FaShoppingBag /> <span>ModernMağaza</span>
-            </div>
-            
-            <div className="user-actions">
-              <Link to="/" className="back-to-home">
-                <FaChevronLeft />
-                <span>Ana Sayfa</span>
-              </Link>
-            </div>
+      <div className="auth-page">
+        <div className="auth-container success-container">
+          <div className="auth-logo">
+           <span>Modern Mağaza</span>
           </div>
-        </header>
-
-        <section className="login-section full-width">
-          <div className="section-container">
-            <div className="login-container success-container">
-              <div className="success-icon">
-                <FaCheck />
-              </div>
-              <div className="login-header">
-                <h2>Şifre Sıfırlama Bağlantısı Gönderildi</h2>
-                <p>{email} adresine şifre sıfırlama bağlantısı gönderdik.</p>
-              </div>
-              <div className="success-message">
-                <p>E-postanızı kontrol edin ve gelen bağlantıya tıklayarak şifrenizi sıfırlayın.</p>
-                <p>E-postayı bulamıyorsanız spam klasörünü kontrol edin.</p>
-                <Link to="/giris-yap" className="login-btn">
-                  Giriş Sayfasına Dön
-                </Link>
-              </div>
-            </div>
+          <div className="success-icon">
+            <FaCheck />
           </div>
-        </section>
+          <h2>Şifre Sıfırlama Bağlantısı Gönderildi</h2>
+          <p className="success-email">{email} adresine şifre sıfırlama bağlantısı gönderdik.</p>
+          <div className="success-message">
+            <p>E-postanızı kontrol edin ve gelen bağlantıya tıklayarak şifrenizi sıfırlayın.</p>
+            <p>E-postayı bulamıyorsanız spam klasörünü kontrol edin.</p>
+          </div>
+          <Link to="/login" className="auth-btn">
+            Giriş Sayfasına Dön
+          </Link>
+        </div>
       </div>
     );
   }
 
   return (
-    <div className="login-page">
-      <header className="header-fullwidth">
-        <div className="header-container">
-          <div className="logo">
-            <FaShoppingBag /> <span>ModernMağaza</span>
+    <div className="auth-page">
+      <div className="auth-container">
+        <div className="auth-logo">
+        <span>Modern Mağaza</span>
+        </div>
+        
+        <div className="auth-header">
+          <h2>Şifremi Unuttum</h2>
+          <p>Şifrenizi sıfırlamak için e-posta adresinizi girin</p>
+        </div>
+        
+        {error && (
+          <div className="auth-error">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/>
+            </svg>
+            <span>{error}</span>
+          </div>
+        )}
+        
+        <form onSubmit={handleSubmit} className="auth-form">
+          <div className="form-group">
+            <label htmlFor="email">E-posta Adresi</label>
+            <div className="input-group">
+              <span className="input-icon"><FaEnvelope /></span>
+              <input
+                type="email"
+                id="email"
+                placeholder="Kayıtlı e-posta adresiniz"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                className={error ? 'input-error' : ''}
+              />
+            </div>
+            {error && <span className="input-error-message">{error}</span>}
           </div>
           
-          <div className="user-actions">
-            <Link to="/" className="back-to-home">
-              <FaChevronLeft />
-              <span>Ana Sayfa</span>
-            </Link>
-          </div>
+          <button 
+            type="submit" 
+            className="auth-btn" 
+            disabled={isLoading}
+          >
+            {isLoading ? (
+              <>
+                <span className="spinner"></span>
+                Gönderiliyor...
+              </>
+            ) : 'Şifre Sıfırlama Bağlantısı Gönder'}
+          </button>
+        </form>
+        
+        <div className="auth-footer">
+          <Link to="/login" className="auth-link">
+            <FaChevronLeft /> Giriş Sayfasına Dön
+          </Link>
         </div>
-      </header>
+      </div>
 
-      <section className="login-section full-width">
-        <div className="section-container">
-          <div className="login-container">
-            <div className="login-header">
-              <h2>Şifremi Unuttum</h2>
-              <p>Şifrenizi sıfırlamak için e-posta adresinizi girin</p>
-            </div>
-
-            {error && (
-              <div className="login-error">
-                {error}
-              </div>
-            )}
-
-            <form className="login-form" onSubmit={handleSubmit}>
-              <div className="form-group">
-                <label htmlFor="email">E-posta Adresi*</label>
-                <div className="input-group">
-                  <span className="input-icon"><FaEnvelope /></span>
-                  <input
-                    type="email"
-                    id="email"
-                    placeholder="Kayıtlı e-posta adresiniz"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    required
-                  />
-                </div>
-              </div>
-
-              <button 
-                type="submit" 
-                className="login-btn"
-                disabled={isLoading}
-              >
-                {isLoading ? 'Gönderiliyor...' : 'Şifre Sıfırlama Bağlantısı Gönder'}
-              </button>
-
-              <div className="register-link">
-                <Link to="/giris-yap" className="text-link">
-                  Giriş sayfasına dön
-                </Link>
-              </div>
-            </form>
-          </div>
-        </div>
-      </section>
-
-      <style jsx global>{`
-        /* Ana sayfayla aynı global stiller */
-        :root {
-           --primary: #fcca7bff;
-          --primary-light: #f3ba74ff;
-          --primary-dark: #e0a000ff;
-          --secondary: #2E86AB;
-          --dark: #333333;
-          --light: #F8F9FA;
-          --gray: #6C757D;
-          --white: #FFFFFF;
-          --black: #000000;
-          --success: #28A745;
-          --danger: #DC3545;
-          --warning: #FFC107;
-          --info: #17A2B8;
-        }
-        
-        * {
-          margin: 0;
-          padding: 0;
-          box-sizing: border-box;
-          font-family: 'Poppins', sans-serif;
-        }
-        
-        body {
-          background-color: var(--light);
-          color: var(--dark);
-        }
-        
-        a {
-          text-decoration: none;
-          color: inherit;
-        }
-        
-        /* Geniş Tam Sayfa Stilleri */
-        .full-width {
-          width: 100%;
-          max-width: 100vw;
-          overflow-x: hidden;
-        }
-        
-        .section-container {
-          max-width: 1200px;
-          margin: 0 auto;
-          padding: 0 15px;
-        }
-        
-        /* Header - Ana sayfayla aynı */
-        .header-fullwidth {
-          width: 100%;
-          background: var(--white);
-          box-shadow: 0 2px 15px rgba(0,0,0,0.1);
-          position: sticky;
-          top: 0;
-          z-index: 1000;
-        }
-        
-        .header-container {
-          display: flex;
-          justify-content: space-between;
-          align-items: center;
-          max-width: 1200px;
-          margin: 0 auto;
-          padding: 15px 15px;
-          gap: 15px;
-        }
-        
-        .logo {
-          font-size: 1.5rem;
-          font-weight: bold;
-          display: flex;
-          align-items: center;
-          gap: 10px;
-          color: var(--primary);
-        }
-        
-        .user-actions {
-          display: flex;
-          gap: 15px;
-        }
-        
-        .back-to-home {
-          display: flex;
-          align-items: center;
-          gap: 5px;
-          color: var(--dark);
-          transition: all 0.3s;
-        }
-        
-        .back-to-home:hover {
-          color: var(--primary);
-        }
-        
-        /* Login Bölümü */
-        .login-section {
-          padding: 60px 0;
-          background: var(--light);
-          min-height: calc(100vh - 70px);
-          display: flex;
-          align-items: center;
-        }
-        
-        .login-container {
-          max-width: 500px;
-          margin: 0 auto;
-          background: var(--white);
-          padding: 40px;
-          border-radius: 10px;
-          box-shadow: 0 5px 30px rgba(0,0,0,0.1);
-        }
-        
-        .success-container {
-          text-align: center;
-        }
-        
-        .success-icon {
-          width: 60px;
-          height: 60px;
-          background: rgba(40, 167, 69, 0.1);
-          border-radius: 50%;
+      <style jsx>{`
+        .auth-page {
+          min-height: 100vh;
           display: flex;
           align-items: center;
           justify-content: center;
-          margin: 0 auto 20px;
-          color: var(--success);
-          font-size: 1.5rem;
+          background-color: #f8fafc;
+          padding: 20px;
         }
         
-        .login-header {
+        .auth-container {
+          background: #ffffff;
+          border-radius: 12px;
+          box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+          padding: 40px;
+          width: 100%;
+          max-width: 500px;
+          box-sizing: border-box;
+          position: relative;
+          overflow: hidden;
+        }
+
+        .auth-container::before {
+          content: '';
+          position: absolute;
+          top: 0;
+          left: 0;
+          width: 100%;
+          height: 6px;
+          background: linear-gradient(90deg, #8a68a8; #8a68a8;);
+        }
+        
+        .auth-logo {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          gap: 12px;
+          font-size: 1.75rem;
+          font-weight: 700;
+          color: #8a68a8;;
+          margin-bottom: 32px;
+        }
+        
+        .auth-header {
           text-align: center;
-          margin-bottom: 30px;
+          margin-bottom: 32px;
         }
         
-        .login-header h2 {
-          font-size: 1.8rem;
-          margin-bottom: 10px;
-          color: var(--dark);
+        .auth-header h2 {
+          font-size: 1.75rem;
+          color: #1f2937;
+          margin-bottom: 12px;
+          font-weight: 700;
         }
         
-        .login-header p {
-          color: var(--gray);
+        .auth-header p {
+          color: #6b7280;
+          font-size: 1rem;
+          line-height: 1.5;
+        }
+        
+        .auth-error {
+          background: #fee2e2;
+          color: #ef4444;
+          padding: 14px 16px;
+          border-radius: 8px;
+          margin-bottom: 24px;
           font-size: 0.9rem;
+          display: flex;
+          align-items: center;
+          gap: 10px;
+        }
+
+        .auth-error svg {
+          width: 20px;
+          height: 20px;
+          flex-shrink: 0;
         }
         
-        .success-message {
-          margin-top: 20px;
-        }
-        
-        .success-message p {
-          margin-bottom: 15px;
-          color: var(--gray);
-        }
-        
-        .login-error {
-          background: rgba(220, 53, 69, 0.1);
-          color: var(--danger);
-          padding: 10px 15px;
-          border-radius: 5px;
-          margin-bottom: 20px;
-          font-size: 0.9rem;
-        }
-        
-        .login-form {
+        .auth-form {
           display: flex;
           flex-direction: column;
-          gap: 20px;
+          gap: 24px;
         }
         
         .form-group {
@@ -306,97 +198,162 @@ const ForgotPassword = () => {
         }
         
         .form-group label {
-          font-size: 0.9rem;
+          font-size: 0.95rem;
           font-weight: 500;
-          color: var(--dark);
+          color: #1f2937;
         }
         
         .input-group {
           position: relative;
+          width: 100%;
         }
         
         .input-icon {
           position: absolute;
-          left: 15px;
+          left: 16px;
           top: 50%;
           transform: translateY(-50%);
-          color: var(--gray);
+          color: #6b7280;
+          font-size: 1rem;
         }
         
         .input-group input {
           width: 100%;
-          padding: 12px 15px 12px 45px;
-          border: 1px solid #ddd;
-          border-radius: 5px;
-          font-size: 0.9rem;
-          transition: all 0.3s;
+          padding: 14px 16px 14px 48px;
+          border: 1px solid #e5e7eb;
+          border-radius: 8px;
+          font-size: 1rem;
+          transition: all 0.3s ease;
+          box-sizing: border-box;
+          height: 52px;
+        }
+
+        .input-group input.input-error {
+          border-color: #ef4444;
+          background-color: #fee2e2;
         }
         
         .input-group input:focus {
-          border-color: var(--primary);
+          border-color: #8a68a8;;
           outline: none;
-          box-shadow: 0 0 0 3px rgba(255, 107, 0, 0.2);
+          box-shadow: 0 0 0 3px #e0e7ff;
+        }
+
+        .input-error-message {
+          color: #ef4444;
+          font-size: 0.85rem;
+          margin-top: 4px;
         }
         
-        .login-btn {
-          background: var(--primary);
-          color: var(--white);
+        .auth-btn {
+          background: #8a68a8;;
+          color: #ffffff;
           border: none;
-          padding: 12px;
-          border-radius: 5px;
+          padding: 16px;
+          border-radius: 8px;
           font-size: 1rem;
-          font-weight: 500;
+          font-weight: 600;
           cursor: pointer;
-          transition: all 0.3s;
+          transition: all 0.3s ease;
+          width: 100%;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          gap: 10px;
+          height: 52px;
         }
         
-        .login-btn:hover {
-          background: var(--primary-dark);
+        .auth-btn:hover {
+          background: #8a68a8;;
+          transform: translateY(-2px);
+          box-shadow: 0 4px 12px rgba(79, 70, 229, 0.2);
         }
         
-        .login-btn:disabled {
-          background: var(--gray);
+        .auth-btn:disabled {
+          background: #6b7280;
           cursor: not-allowed;
+          transform: none;
+          box-shadow: none;
+        }
+
+        .spinner {
+          width: 20px;
+          height: 20px;
+          border: 3px solid rgba(255, 255, 255, 0.3);
+          border-radius: 50%;
+          border-top-color: #ffffff;
+          animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+          to { transform: rotate(360deg); }
         }
         
-        .register-link {
+        .auth-footer {
           text-align: center;
-          font-size: 0.9rem;
-          color: var(--gray);
+          font-size: 0.95rem;
+          color: #6b7280;
+          margin-top: 20px;
         }
         
-        .register-link a {
-          color: var(--primary);
-          font-weight: 500;
-          transition: all 0.3s;
+        .auth-link {
+          color: #8a68a8;;
+          font-weight: 600;
+          transition: all 0.3s ease;
+          text-decoration: none;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          gap: 8px;
         }
         
-        .register-link a:hover {
+        .auth-link:hover {
+          color: #8a68a8;;
           text-decoration: underline;
         }
         
-        /* Responsive */
-        @media (max-width: 768px) {
-          .login-container {
-            padding: 30px 20px;
-          }
-          
-          .login-header h2 {
-            font-size: 1.5rem;
-          }
+        .success-container {
+          text-align: center;
+          padding: 50px 40px;
+        }
+        
+        .success-icon {
+          width: 80px;
+          height: 80px;
+          background: rgba(16, 185, 129, 0.1);
+          color: #10b981;
+          border-radius: 50%;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          margin: 0 auto 20px;
+          font-size: 2rem;
+        }
+        
+        .success-email {
+          color: #1f2937;
+          font-weight: 500;
+          margin: 15px 0;
+        }
+        
+        .success-message {
+          margin: 20px 0;
+        }
+        
+        .success-message p {
+          margin-bottom: 10px;
+          color: #6b7280;
+          font-size: 0.9rem;
         }
         
         @media (max-width: 576px) {
-          .login-section {
-            padding: 30px 0;
+          .auth-container {
+            padding: 32px 24px;
+            border-radius: 0;
           }
           
-          .login-header h2 {
-            font-size: 1.4rem;
-          }
-          
-          .login-header p {
-            font-size: 0.85rem;
+          .auth-header h2 {
+            font-size: 1.5rem;
           }
         }
       `}</style>

@@ -1,479 +1,594 @@
-import React from 'react';
-import { FaChevronLeft, FaShoppingBag, FaEnvelope, FaPhone, FaMapMarkerAlt, FaClock, FaPaperPlane } from 'react-icons/fa';
+import React, { useState } from 'react';
+import { 
+  FaChevronLeft,
+  FaShoppingBag,
+  FaPhone,
+  FaEnvelope,
+  FaMapMarkerAlt,
+  FaClock,
+  FaChevronDown,
+  FaFacebook,
+  FaTwitter,
+  FaInstagram,
+  FaLinkedin
+} from 'react-icons/fa';
 import { Link } from 'react-router-dom';
 
 const Contact = () => {
-  return (
-    <div className="contact-page">
-      {/* Hero Banner */}
-      <section className="hero-banner">
-        <div className="container">
-          <nav className="page-nav">
-            <Link to="/" className="logo">
-              <FaShoppingBag className="icon" />
-              <span>ModernMağaza</span>
-            </Link>
-            <Link to="/" className="back-button">
-              <FaChevronLeft className="icon" />
-              <span>Ana Sayfa</span>
-            </Link>
-          </nav>
+  const [expandedCard, setExpandedCard] = useState(null);
 
-          <div className="hero-content">
-            <div className="hero-icon">
-              <FaEnvelope />
+  const contactMethods = [
+    {
+      id: 'phone',
+      title: 'Telefon',
+      icon: <FaPhone />,
+      description: 'Bizi arayın',
+      details: [
+        "Müşteri Hizmetleri: 0850 255 06 45",
+        "WhatsApp Destek: +90 555 123 45 67",
+        "Çalışma saatleri: 09:00 - 18:00 (Pazartesi-Cumartesi)"
+      ]
+    },
+    {
+      id: 'email',
+      title: 'E-posta',
+      icon: <FaEnvelope />,
+      description: 'Bize yazın',
+      details: [
+        "Genel İletişim: info@modernmagaza.com",
+        "Destek Talepleri: destek@modernmagaza.com",
+        "İş Başvuruları: ik@modernmagaza.com",
+        "Yanıt süresi: En geç 24 saat içinde"
+      ]
+    },
+    {
+      id: 'address',
+      title: 'Adres',
+      icon: <FaMapMarkerAlt />,
+      description: 'Bizi ziyaret edin',
+      details: [
+        "Modern Mağaza Merkez Ofisi",
+        "Maslak Mah. Dereboyu Cad. No:39",
+        "Sarıyer/İstanbul",
+        "Harita için aşağıdaki butonu kullanabilirsiniz"
+      ]
+    }
+  ];
+
+  const faqItems = [
+    {
+      question: "Mağazanızı ziyaret edebilir miyim?",
+      answer: "Merkez ofisimiz hafta içi 09:00-18:00 saatleri arasında ziyarete açıktır. Randevu almanız durumunda size daha iyi hizmet verebiliriz."
+    },
+    {
+      question: "Şikayetlerimi nasıl iletebilirim?",
+      answer: "Şikayetleriniz için destek@modernmagaza.com adresine e-posta gönderebilir veya müşteri hizmetleri hattımızı arayabilirsiniz. Her şikayeti 3 iş günü içinde yanıtlıyoruz."
+    },
+    {
+      question: "Bayilik/ortaklık başvurusu nasıl yapabilirim?",
+      answer: "İş ortaklığı talepleriniz için partner@modernmagaza.com adresine iş planınızla birlikte başvuru yapabilirsiniz. Yetkililerimiz en kısa sürede sizinle iletişime geçecektir."
+    }
+  ];
+
+  const toggleCard = (id) => {
+    setExpandedCard(expandedCard === id ? null : id);
+  };
+
+  return (
+    <div className="info-page">
+      <div className="info-container">
+        <div className="info-logo">
+          <FaShoppingBag /> <span>Modern Mağaza</span>
+        </div>
+        
+        <div className="info-header">
+          <h2>İletişim</h2>
+          <p>Bize ulaşmanın birçok yolu var</p>
+        </div>
+        
+        <div className="security-info-box">
+          <FaClock className="security-icon" />
+          <h3>Çalışma Saatlerimiz</h3>
+          <p>Müşteri hizmetlerimiz hafta içi 09:00-18:00, Cumartesi 10:00-15:00 saatleri arasında hizmet vermektedir. Pazar günü kapalıyız.</p>
+        </div>
+        
+        <div className="payment-methods-list">
+          {contactMethods.map(method => (
+            <div 
+              key={method.id} 
+              className={`payment-method ${expandedCard === method.id ? 'expanded' : ''}`}
+              onClick={() => toggleCard(method.id)}
+            >
+              <div className="method-header">
+                <span className="method-icon">{method.icon}</span>
+                <div className="method-title">
+                  <h3>{method.title}</h3>
+                  <p>{method.description}</p>
+                </div>
+                <FaChevronDown className={`arrow-icon ${expandedCard === method.id ? 'rotated' : ''}`} />
+              </div>
+              
+              <div className="method-details">
+                <ul>
+                  {method.details.map((detail, index) => (
+                    <li key={index}>{detail}</li>
+                  ))}
+                </ul>
+                {method.id === 'address' && (
+                  <a 
+                    href="https://maps.google.com/?q=Modern+Mağaza+Merkez+Ofisi,Maslak+Mah.+Dereboyu+Cad.+No:39,Sarıyer/İstanbul" 
+                    target="_blank" 
+                    rel="noopener noreferrer" 
+                    className="map-button"
+                  >
+                    Haritada Göster
+                  </a>
+                )}
+              </div>
             </div>
-            <h1>Bize Ulaşın</h1>
-            <p className="subtitle">Sorularınız, görüşleriniz ve önerileriniz için buradayız</p>
+          ))}
+        </div>
+        
+        <div className="contact-form-section">
+          <h3 className="section-title">Bize Mesaj Gönderin</h3>
+          <form className="contact-form">
+            <div className="form-group">
+              <label htmlFor="name">Adınız Soyadınız</label>
+              <input type="text" id="name" placeholder="Ad ve soyad" />
+            </div>
+            <div className="form-group">
+              <label htmlFor="email">E-posta Adresiniz</label>
+              <input type="email" id="email" placeholder="E-posta adresi" />
+            </div>
+            <div className="form-group">
+              <label htmlFor="subject">Konu</label>
+              <input type="text" id="subject" placeholder="Mesaj konusu" />
+            </div>
+            <div className="form-group">
+              <label htmlFor="message">Mesajınız</label>
+              <textarea id="message" rows="5" placeholder="Mesajınızı buraya yazın"></textarea>
+            </div>
+            <button type="submit" className="submit-button">Mesajı Gönder</button>
+          </form>
+        </div>
+        
+        <div className="social-media-section">
+          <h3 className="section-title">Sosyal Medya</h3>
+          <div className="social-icons">
+            <a href="https://facebook.com/modernmagaza" target="_blank" rel="noopener noreferrer" className="social-icon">
+              <FaFacebook />
+            </a>
+            <a href="https://twitter.com/modernmagaza" target="_blank" rel="noopener noreferrer" className="social-icon">
+              <FaTwitter />
+            </a>
+            <a href="https://instagram.com/modernmagaza" target="_blank" rel="noopener noreferrer" className="social-icon">
+              <FaInstagram />
+            </a>
+            <a href="https://linkedin.com/company/modernmagaza" target="_blank" rel="noopener noreferrer" className="social-icon">
+              <FaLinkedin />
+            </a>
           </div>
         </div>
-      </section>
-
-      {/* Main Content */}
-      <main className="main-content">
-        <div className="container">
-          {/* Contact Info Section */}
-          <section className="contact-info-section">
-            <div className="section-header">
-              <h2>İletişim Bilgilerimiz</h2>
-              <p className="section-description">
-                Aşağıdaki kanallardan bize ulaşabilir veya ofisimizi ziyaret edebilirsiniz
-              </p>
-            </div>
-
-            <div className="contact-cards">
-              <div className="contact-card">
-                <div className="card-icon">
-                  <FaPhone />
+        
+        <div className="payment-faq">
+          <h3>Sıkça Sorulan Sorular</h3>
+          <div className="faq-list">
+            {faqItems.map((item, index) => (
+              <div 
+                key={index} 
+                className={`faq-item ${expandedCard === `faq-${index}` ? 'active' : ''}`}
+                onClick={() => toggleCard(`faq-${index}`)}
+              >
+                <div className="faq-question">
+                  <h4>{item.question}</h4>
+                  <FaChevronDown className="arrow-icon" />
                 </div>
-                <h3>Telefon</h3>
-                <div className="contact-details">
-                  <a href="tel:+902123456789">+90 212 345 67 89</a>
-                  <a href="tel:+905554443322">+90 555 444 33 22</a>
+                <div className="faq-answer">
+                  <p>{item.answer}</p>
                 </div>
               </div>
-              
-              <div className="contact-card">
-                <div className="card-icon">
-                  <FaEnvelope />
-                </div>
-                <h3>E-posta</h3>
-                <div className="contact-details">
-                  <a href="mailto:destek@modernmagaza.com">destek@modernmagaza.com</a>
-                  <a href="mailto:info@modernmagaza.com">info@modernmagaza.com</a>
-                </div>
-              </div>
-              
-              <div className="contact-card">
-                <div className="card-icon">
-                  <FaMapMarkerAlt />
-                </div>
-                <h3>Adres</h3>
-                <div className="contact-details">
-                  <p>Levent Mah. Büyükdere Cad. No:123</p>
-                  <p>34330 Beşiktaş/İstanbul</p>
-                </div>
-              </div>
-              
-              <div className="contact-card">
-                <div className="card-icon">
-                  <FaClock />
-                </div>
-                <h3>Çalışma Saatleri</h3>
-                <div className="contact-details">
-                  <p>Pazartesi - Cuma: 09:00 - 18:00</p>
-                  <p>Cumartesi: 10:00 - 15:00</p>
-                </div>
-              </div>
-            </div>
-          </section>
-
-          {/* Contact Form Section */}
-          <section className="contact-form-section">
-            <div className="section-header">
-              <h2>Mesaj Gönderin</h2>
-              <p className="section-description">
-                Aşağıdaki formu doldurarak bize direkt mesaj gönderebilirsiniz
-              </p>
-            </div>
-
-            <form className="contact-form">
-              <div className="form-row">
-                <div className="form-group">
-                  <label htmlFor="name">Adınız Soyadınız</label>
-                  <input type="text" id="name" placeholder="Ad ve soyadınızı yazın" />
-                </div>
-                
-                <div className="form-group">
-                  <label htmlFor="email">E-posta Adresiniz</label>
-                  <input type="email" id="email" placeholder="E-posta adresinizi yazın" />
-                </div>
-              </div>
-              
-              <div className="form-group">
-                <label htmlFor="subject">Konu</label>
-                <input type="text" id="subject" placeholder="Mesaj konusunu yazın" />
-              </div>
-              
-              <div className="form-group">
-                <label htmlFor="message">Mesajınız</label>
-                <textarea id="message" rows="5" placeholder="Mesajınızı detaylı şekilde yazın"></textarea>
-              </div>
-              
-              <button type="submit" className="submit-button">
-                <FaPaperPlane className="icon" />
-                <span>Mesajı Gönder</span>
-              </button>
-            </form>
-          </section>
-
-          {/* Map Section */}
-          <section className="map-section">
-            <div className="section-header">
-              <h2>Ofisimizi Ziyaret Edin</h2>
-              <p className="section-description">
-                Aşağıdaki haritadan ofis konumumuzu görebilirsiniz
-              </p>
-            </div>
-
-            <div className="map-container">
-              <iframe 
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3009.674853147614!2d28.87681531572367!3d41.04422282588315!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14cab1d021adf417%3A0xba3a3fdfdbb5f5d!2sLevent%2C%20B%C3%BCy%C3%BCkdere%20Cd.%20No%3A123%2C%2034330%20Be%C5%9Fikta%C5%9F%2F%C4%B0stanbul!5e0!3m2!1str!2str!4v1620000000000!5m2!1str!2str" 
-                width="100%" 
-                height="450" 
-                style={{border:0}} 
-                allowFullScreen="" 
-                loading="lazy">
-              </iframe>
-            </div>
-          </section>
+            ))}
+          </div>
         </div>
-      </main>
+        
+        <div className="info-footer">
+          <Link to="/" className="info-link">
+            <FaChevronLeft /> Ana Sayfaya Dön
+          </Link>
+        </div>
+      </div>
 
-      {/* CSS Styles */}
       <style jsx>{`
-        .contact-page {
-          font-family: 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-          color: #2d3748;
-          line-height: 1.6;
-        }
-        
-        .container {
-          max-width: 1200px;
-          margin: 0 auto;
-          padding: 0 20px;
-        }
-        
-        /* Hero Banner Styles */
-        .hero-banner {
-          background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
-          color: white;
-          padding: 20px 0 100px;
-          position: relative;
-          overflow: hidden;
-        }
-        
-        .hero-banner::after {
-          content: '';
-          position: absolute;
-          bottom: -50px;
-          left: 0;
-          right: 0;
-          height: 100px;
-          background: white;
-          transform: skewY(-3deg);
-          z-index: 1;
-        }
-        
-        .page-nav {
-          display: flex;
-          justify-content: space-between;
-          align-items: center;
-          padding: 15px 0;
-          margin-bottom: 40px;
-        }
-        
-        .logo {
-          display: flex;
-          align-items: center;
-          font-size: 24px;
-          font-weight: 700;
-          color: white;
-          text-decoration: none;
-        }
-        
-        .logo .icon {
-          margin-right: 10px;
-          font-size: 28px;
-        }
-        
-        .back-button {
-          display: flex;
-          align-items: center;
-          color: white;
-          text-decoration: none;
-          font-weight: 500;
-          padding: 10px 20px;
-          border-radius: 50px;
-          transition: all 0.3s ease;
-          background: rgba(255, 255, 255, 0.15);
-        }
-        
-        .back-button:hover {
-          background: rgba(255, 255, 255, 0.25);
-        }
-        
-        .back-button .icon {
-          margin-right: 8px;
-          font-size: 16px;
-        }
-        
-        .hero-content {
-          text-align: center;
-          padding: 40px 0;
-          position: relative;
-          z-index: 2;
-        }
-        
-        .hero-icon {
-          display: inline-flex;
-          justify-content: center;
-          align-items: center;
-          width: 80px;
-          height: 80px;
-          background: rgba(255, 255, 255, 0.2);
-          border-radius: 50%;
-          margin-bottom: 25px;
-          font-size: 32px;
-        }
-        
-        .hero-content h1 {
-          font-size: 42px;
-          font-weight: 800;
-          margin-bottom: 15px;
-          line-height: 1.2;
-        }
-        
-        .subtitle {
-          font-size: 20px;
-          opacity: 0.9;
-          max-width: 600px;
-          margin: 0 auto;
-          font-weight: 300;
-        }
-        
-        /* Main Content Styles */
-        .main-content {
-          padding: 80px 0;
-          background: white;
-          position: relative;
-          z-index: 2;
-        }
-        
-        .section-header {
-          text-align: center;
-          margin-bottom: 60px;
-          max-width: 800px;
-          margin-left: auto;
-          margin-right: auto;
-        }
-        
-        .section-header h2 {
-          font-size: 36px;
-          font-weight: 700;
-          margin-bottom: 15px;
-          color: #2d3748;
-          position: relative;
-          display: inline-block;
-        }
-        
-        .section-header h2::after {
-          content: '';
-          position: absolute;
-          bottom: -10px;
-          left: 50%;
-          transform: translateX(-50%);
-          width: 80px;
-          height: 4px;
-          background: linear-gradient(to right, #6a11cb, #2575fc);
-          border-radius: 2px;
-        }
-        
-        .section-description {
-          font-size: 18px;
-          color: #4a5568;
-          line-height: 1.8;
-        }
-        
-        /* Contact Cards Styles */
-        .contact-cards {
-          display: grid;
-          grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-          gap: 30px;
-          margin-top: 50px;
-        }
-        
-        .contact-card {
-          background: white;
-          border-radius: 12px;
-          padding: 40px 30px;
-          text-align: center;
-          box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
-          border: 1px solid #edf2f7;
-          transition: transform 0.3s ease, box-shadow 0.3s ease;
-        }
-        
-        .contact-card:hover {
-          transform: translateY(-10px);
-          box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
-        }
-        
-        .card-icon {
-          width: 80px;
-          height: 80px;
-          margin: 0 auto 25px;
+        .info-page {
+          min-height: 100vh;
           display: flex;
           align-items: center;
           justify-content: center;
-          background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
-          color: white;
-          border-radius: 50%;
-          font-size: 30px;
+          background-color: #f8f9fa;
+          padding: 20px;
         }
         
-        .contact-card h3 {
-          font-size: 22px;
-          margin-bottom: 20px;
-          color: #2d3748;
-        }
-        
-        .contact-details {
-          display: flex;
-          flex-direction: column;
-          gap: 10px;
-        }
-        
-        .contact-details a, 
-        .contact-details p {
-          color: #4a5568;
-          font-size: 16px;
-          line-height: 1.7;
-          text-decoration: none;
-          transition: color 0.3s ease;
-        }
-        
-        .contact-details a:hover {
-          color: #6a11cb;
-        }
-        
-        /* Contact Form Styles */
-        .contact-form {
-          max-width: 800px;
-          margin: 50px auto 0;
-          background: white;
-          border-radius: 12px;
+        .info-container {
+          background: #ffffff;
+          border-radius: 10px;
+          box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
           padding: 40px;
-          box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
-          border: 1px solid #edf2f7;
+          width: 100%;
+          max-width: 800px;
+          box-sizing: border-box;
         }
         
-        .form-row {
+        .info-logo {
           display: flex;
-          gap: 30px;
+          align-items: center;
+          justify-content: center;
+          gap: 10px;
+          font-size: 1.5rem;
+          font-weight: bold;
+          color: #050817ff;
+          margin-bottom: 20px;
+        }
+        
+        .info-header {
+          text-align: center;
           margin-bottom: 30px;
         }
         
-        .form-group {
+        .info-header h2 {
+          font-size: 1.8rem;
+          color: #2c3e50;
+          margin-bottom: 10px;
+        }
+        
+        .info-header p {
+          color: #7f8c8d;
+          font-size: 0.9rem;
+        }
+        
+        .security-info-box {
+          background: rgba(10, 25, 41, 0.05);
+          border-radius: 8px;
+          padding: 20px;
+          margin: 25px 0;
+          text-align: center;
+          border: 1px solid rgba(10, 25, 41, 0.1);
+        }
+        
+        .security-icon {
+          font-size: 2rem;
+          color: #000000ff;
+          margin-bottom: 10px;
+        }
+        
+        .security-info-box h3 {
+          font-size: 1.2rem;
+          margin: 0 0 10px 0;
+          color: #2c3e50;
+        }
+        
+        .security-info-box p {
+          font-size: 0.9rem;
+          color: #7f8c8d;
+          margin: 0;
+          line-height: 1.6;
+        }
+        
+        .payment-methods-list {
+          margin-bottom: 30px;
+        }
+        
+        .payment-method {
+          border: 1px solid #e0e0e0;
+          border-radius: 8px;
+          margin-bottom: 15px;
+          overflow: hidden;
+          transition: all 0.3s ease;
+        }
+        
+        .payment-method:hover {
+          border-color: #0e1226ff;
+        }
+        
+        .payment-method.expanded {
+          border-color: #0a0d1bff;
+          box-shadow: 0 2px 8px rgba(74, 107, 255, 0.2);
+        }
+        
+        .method-header {
+          display: flex;
+          align-items: center;
+          padding: 15px 20px;
+          cursor: pointer;
+          background-color: #f8f9fa;
+        }
+        
+        .method-icon {
+          font-size: 1.5rem;
+          color: #060916ff;
+          margin-right: 15px;
+          min-width: 30px;
+        }
+        
+        .method-title {
           flex: 1;
+        }
+        
+        .method-title h3 {
+          font-size: 1.1rem;
+          margin: 0 0 5px 0;
+          color: #2c3e50;
+        }
+        
+        .method-title p {
+          font-size: 0.85rem;
+          margin: 0;
+          color: #7f8c8d;
+        }
+        
+        .arrow-icon {
+          font-size: 1rem;
+          color: #7f8c8d;
+          transition: transform 0.3s ease;
+        }
+        
+        .arrow-icon.rotated {
+          transform: rotate(180deg);
+          color: #080c1dff;
+        }
+        
+        .method-details {
+          max-height: 0;
+          overflow: hidden;
+          transition: max-height 0.3s ease;
+          padding: 0 20px;
+          background-color: #ffffff;
+        }
+        
+        .payment-method.expanded .method-details {
+          max-height: 500px;
+          padding: 15px 20px;
+          border-top: 1px solid #f0f0f0;
+        }
+        
+        .method-details ul {
+          margin: 0;
+          padding-left: 20px;
+        }
+        
+        .method-details li {
+          margin-bottom: 8px;
+          font-size: 0.9rem;
+          color: #555;
+          line-height: 1.5;
+        }
+        
+        .map-button {
+          display: inline-block;
+          background: #080c1dff;
+          color: white;
+          padding: 8px 15px;
+          border-radius: 5px;
+          margin: 15px 0;
+          font-size: 0.9rem;
+          text-decoration: none;
+          transition: background-color 0.3s ease;
+        }
+        
+        .map-button:hover {
+          background: #060a1dff;
+        }
+        
+        .contact-form-section {
+          margin: 40px 0;
+        }
+        
+        .section-title {
+          font-size: 1.3rem;
+          margin-bottom: 20px;
+          color: #2c3e50;
+          text-align: center;
+        }
+        
+        .contact-form {
+          background: #f8f9fa;
+          padding: 25px;
+          border-radius: 8px;
+        }
+        
+        .form-group {
           margin-bottom: 20px;
         }
         
         .form-group label {
           display: block;
-          margin-bottom: 10px;
-          font-weight: 600;
-          color: #2d3748;
+          margin-bottom: 8px;
+          font-size: 0.9rem;
+          color: #2c3e50;
+          font-weight: 500;
         }
         
         .form-group input,
         .form-group textarea {
           width: 100%;
-          padding: 15px;
-          border: 1px solid #e2e8f0;
-          border-radius: 8px;
-          font-size: 16px;
+          padding: 12px 15px;
+          border: 1px solid #e0e0e0;
+          border-radius: 5px;
+          font-size: 0.9rem;
           transition: border-color 0.3s ease;
         }
         
         .form-group input:focus,
         .form-group textarea:focus {
+          border-color: #080c1dff;
           outline: none;
-          border-color: #6a11cb;
         }
         
         .submit-button {
-          display: inline-flex;
-          align-items: center;
-          justify-content: center;
-          gap: 10px;
-          background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+          background: #080c1dff;
           color: white;
-          padding: 15px 40px;
           border: none;
-          border-radius: 50px;
-          font-size: 16px;
-          font-weight: 600;
+          padding: 12px 25px;
+          border-radius: 5px;
+          font-size: 1rem;
+          font-weight: 500;
           cursor: pointer;
-          transition: transform 0.3s ease, box-shadow 0.3s ease;
+          transition: background-color 0.3s ease;
+          width: 100%;
         }
         
         .submit-button:hover {
+          background: #060a1dff;
+        }
+        
+        .social-media-section {
+          margin: 40px 0;
+          text-align: center;
+        }
+        
+        .social-icons {
+          display: flex;
+          justify-content: center;
+          gap: 20px;
+          margin-top: 20px;
+        }
+        
+        .social-icon {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          width: 50px;
+          height: 50px;
+          background: #f8f9fa;
+          border-radius: 50%;
+          color: #080c1dff;
+          font-size: 1.5rem;
+          transition: all 0.3s ease;
+        }
+        
+        .social-icon:hover {
+          background: #080c1dff;
+          color: white;
           transform: translateY(-3px);
-          box-shadow: 0 10px 20px rgba(106, 17, 203, 0.2);
         }
         
-        .submit-button .icon {
-          font-size: 18px;
+        .payment-faq {
+          margin: 30px 0;
         }
         
-        /* Map Section Styles */
-        .map-section {
-          margin-top: 80px;
+        .payment-faq h3 {
+          font-size: 1.2rem;
+          margin-bottom: 15px;
+          color: #2c3e50;
+          text-align: center;
         }
         
-        .map-container {
-          margin-top: 50px;
-          border-radius: 12px;
+        .faq-list {
+          border: 1px solid #e0e0e0;
+          border-radius: 8px;
+        }
+        
+        .faq-item {
+          padding: 15px 20px;
+          border-bottom: 1px solid #e0e0e0;
+          cursor: pointer;
+        }
+        
+        .faq-item:last-child {
+          border-bottom: none;
+        }
+        
+        .faq-item:hover {
+          background-color: #f8f9fa;
+        }
+        
+        .faq-item.active {
+          background-color: #f8f9fa;
+        }
+        
+        .faq-question {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+        }
+        
+        .faq-question h4 {
+          font-size: 0.95rem;
+          margin: 0;
+          flex: 1;
+          color: #2c3e50;
+        }
+        
+        .faq-answer {
+          max-height: 0;
           overflow: hidden;
-          box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
-          border: 1px solid #edf2f7;
+          transition: max-height 0.3s ease;
         }
         
-        /* Responsive Styles */
+        .faq-item.active .faq-answer {
+          max-height: 500px;
+          padding-top: 10px;
+        }
+        
+        .faq-answer p {
+          margin: 0;
+          font-size: 0.9rem;
+          color: #7f8c8d;
+          line-height: 1.6;
+        }
+        
+        .info-footer {
+          text-align: center;
+          font-size: 0.9rem;
+          color: #7f8c8d;
+        }
+        
+        .info-link {
+          color: #04091eff;
+          font-weight: 500;
+          transition: color 0.3s ease;
+          text-decoration: none;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          gap: 5px;
+        }
+        
+        .info-link:hover {
+          color: #02040dff;
+          text-decoration: underline;
+        }
+        
         @media (max-width: 768px) {
-          .hero-content h1 {
-            font-size: 32px;
+          .info-container {
+            padding: 25px 20px;
           }
           
-          .subtitle {
-            font-size: 18px;
+          .info-header h2 {
+            font-size: 1.5rem;
           }
           
-          .section-header h2 {
-            font-size: 28px;
+          .method-header {
+            padding: 12px 15px;
+          }
+        }
+        
+        @media (max-width: 576px) {
+          .info-header h2 {
+            font-size: 1.3rem;
           }
           
-          .contact-cards {
-            grid-template-columns: 1fr;
+          .method-title h3 {
+            font-size: 1rem;
           }
           
-          .form-row {
-            flex-direction: column;
-            gap: 0;
+          .social-icons {
+            gap: 15px;
           }
           
-          .contact-form {
-            padding: 30px 20px;
+          .social-icon {
+            width: 40px;
+            height: 40px;
+            font-size: 1.2rem;
           }
         }
       `}</style>

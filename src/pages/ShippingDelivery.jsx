@@ -1,590 +1,556 @@
-import React from 'react';
-import { FaChevronLeft, FaShoppingBag, FaTruck, FaMapMarkerAlt, FaClock, FaHeadset, FaBoxOpen, FaMoneyBillWave } from 'react-icons/fa';
+import React, { useState } from 'react';
+import { 
+  FaTruck,
+  FaBoxOpen,
+  FaExchangeAlt,
+  FaClock,
+  FaQuestionCircle,
+  FaPhone,
+  FaChevronDown,
+  FaChevronLeft,
+  FaShoppingBag,
+  FaHome,
+  FaStore
+} from 'react-icons/fa';
 import { Link } from 'react-router-dom';
 
 const ShippingDelivery = () => {
+  const [expandedCard, setExpandedCard] = useState(null);
+
+  const deliveryMethods = [
+    {
+      id: 'standard-delivery',
+      title: 'Standart Teslimat',
+      icon: <FaTruck />,
+      description: 'Siparişlerinizin kapınıza kadar ulaştırılması',
+      details: [
+        "2-5 iş günü içinde teslimat",
+        "Hafta içi 09:00 - 18:00 arası teslimat",
+        "Teslimat ücreti: 15₺ (150₺ ve üzeri ücretsiz)",
+        "Kargo takip numarası SMS ile bildirilir"
+      ]
+    },
+    {
+      id: 'express-delivery',
+      title: 'Hızlı Teslimat',
+      icon: <FaTruck />,
+      description: 'Aynı gün veya ertesi gün teslimat seçeneği',
+      details: [
+        "Aynı gün teslimat (Saat 14:00'e kadar verilen siparişler)",
+        "Ertesi gün teslimat (14:00 sonrası siparişler)",
+        "Ek ücret: 30₺",
+        "Sadece belirli bölgelerde geçerlidir"
+      ]
+    },
+    {
+      id: 'store-pickup',
+      title: 'Mağazadan Teslim Al',
+      icon: <FaStore />,
+      description: 'Siparişinizi mağazamızdan ücretsiz alın',
+      details: [
+        "Sipariş hazır olduğunda SMS ile bilgilendirme",
+        "3 iş günü içinde teslim alma zorunluluğu",
+        "Kimlik ve sipariş numarası gereklidir",
+        "Çalışma saatleri: 10:00 - 20:00"
+      ]
+    }
+  ];
+
+  const returnPolicies = [
+    {
+      id: 'return-policy',
+      title: 'İade Politikası',
+      icon: <FaExchangeAlt />,
+      description: 'Ürün iade koşulları ve süreçleri',
+      details: [
+        "14 gün içinde iade hakkı",
+        "Orijinal ambalajında ve etiketli ürünler",
+        "Kullanılmamış ve hasarsız ürünler",
+        "İade kargo ücreti müşteriye aittir"
+      ]
+    },
+    {
+      id: 'refund-process',
+      title: 'İade ve İade Süreci',
+      icon: <FaClock />,
+      description: 'Para iadesi nasıl yapılır?',
+      details: [
+        "İade onayı sonrası 3-5 iş günü",
+        "Orijinal ödeme yöntemine iade",
+        "Banka havalesi iadeleri için hesap bilgisi",
+        "İade takibi 'Siparişlerim' bölümünden"
+      ]
+    }
+  ];
+
+  const faqItems = [
+    {
+      question: "Siparişim ne zaman kargoya verilir?",
+      answer: "Hafta içi verilen siparişler aynı gün kargoya verilir. 18:00 sonrası ve hafta sonu verilen siparişler bir sonraki iş günü kargolanır."
+    },
+    {
+      question: "Teslimat adresimi nasıl değiştirebilirim?",
+      answer: "Siparişiniz kargoya verilmeden önce 'Siparişlerim' bölümünden adres değişikliği yapabilirsiniz. Kargoya verildikten sonra değişiklik yapılamaz."
+    },
+    {
+      question: "İade için nasıl başvuru yapabilirim?",
+      answer: "'Siparişlerim' bölümünden iade talep oluşturabilir veya müşteri hizmetlerimizi arayabilirsiniz. Kargo bilgileri size SMS ile iletilecektir."
+    },
+    {
+      question: "Değişim yapabilir miyim?",
+      answer: "Maalesef direkt değişim yapılmamaktadır. İade işlemi yapıp yeni ürünü ayrıca sipariş vermeniz gerekmektedir."
+    }
+  ];
+
+  const toggleCard = (id) => {
+    setExpandedCard(expandedCard === id ? null : id);
+  };
+
   return (
-    <div className="shipping-page">
-      {/* Hero Section */}
-      <section className="hero-section">
-        <div className="container">
-          <nav className="navbar">
-            <Link to="/" className="logo">
-              <FaShoppingBag className="logo-icon" />
-              <span>ModernMağaza</span>
-            </Link>
-            <Link to="/" className="back-btn">
-              <FaChevronLeft className="back-icon" />
-              <span>Ana Sayfa</span>
-            </Link>
-          </nav>
-
-          <div className="hero-content">
-            <div className="hero-icon">
-              <FaTruck />
+    <div className="info-page">
+      <div className="info-container">
+        <div className="info-logo">
+          <FaShoppingBag /> <span>Modern Mağaza</span>
+        </div>
+        
+        <div className="info-header">
+          <h2>Teslimat ve İade Politikası</h2>
+          <p>Siparişlerinizin teslimat süreçleri ve iade koşulları</p>
+        </div>
+        
+        <div className="section-title">
+          <FaTruck /> <h3>Teslimat Seçenekleri</h3>
+        </div>
+        
+        <div className="payment-methods-list">
+          {deliveryMethods.map(method => (
+            <div 
+              key={method.id} 
+              className={`payment-method ${expandedCard === method.id ? 'expanded' : ''}`}
+              onClick={() => toggleCard(method.id)}
+            >
+              <div className="method-header">
+                <span className="method-icon">{method.icon}</span>
+                <div className="method-title">
+                  <h3>{method.title}</h3>
+                  <p>{method.description}</p>
+                </div>
+                <FaChevronDown className={`arrow-icon ${expandedCard === method.id ? 'rotated' : ''}`} />
+              </div>
+              
+              <div className="method-details">
+                <ul>
+                  {method.details.map((detail, index) => (
+                    <li key={index}>{detail}</li>
+                  ))}
+                </ul>
+              </div>
             </div>
-            <h1>Kargo ve Teslimat</h1>
-            <p className="subtitle">Hızlı ve güvenli teslimat seçenekleri</p>
+          ))}
+        </div>
+        
+        <div className="section-title">
+          <FaExchangeAlt /> <h3>İade Politikaları</h3>
+        </div>
+        
+        <div className="payment-methods-list">
+          {returnPolicies.map(method => (
+            <div 
+              key={method.id} 
+              className={`payment-method ${expandedCard === method.id ? 'expanded' : ''}`}
+              onClick={() => toggleCard(method.id)}
+            >
+              <div className="method-header">
+                <span className="method-icon">{method.icon}</span>
+                <div className="method-title">
+                  <h3>{method.title}</h3>
+                  <p>{method.description}</p>
+                </div>
+                <FaChevronDown className={`arrow-icon ${expandedCard === method.id ? 'rotated' : ''}`} />
+              </div>
+              
+              <div className="method-details">
+                <ul>
+                  {method.details.map((detail, index) => (
+                    <li key={index}>{detail}</li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          ))}
+        </div>
+        
+        <div className="security-info-box">
+          <FaBoxOpen className="security-icon" />
+          <h3>Kolay İade Süreci</h3>
+          <p>Ürünlerinizi kolayca iade edebilirsiniz. İade paketinizi en yakın kargo noktasına bırakmanız yeterli. İade sürecinizi online takip edebilirsiniz.</p>
+        </div>
+        
+        <div className="payment-faq">
+          <h3>Sıkça Sorulan Sorular</h3>
+          <div className="faq-list">
+            {faqItems.map((item, index) => (
+              <div 
+                key={index} 
+                className={`faq-item ${expandedCard === `faq-${index}` ? 'active' : ''}`}
+                onClick={() => toggleCard(`faq-${index}`)}
+              >
+                <div className="faq-question">
+                  <h4>{item.question}</h4>
+                  <FaChevronDown className="arrow-icon" />
+                </div>
+                <div className="faq-answer">
+                  <p>{item.answer}</p>
+                </div>
+              </div>
+            ))}
           </div>
         </div>
-      </section>
-
-      {/* Shipping Content */}
-      <section className="shipping-content">
-        <div className="container">
-          {/* Shipping Highlights */}
-          <div className="shipping-highlights">
-            <div className="highlight-card">
-              <div className="highlight-icon">
-                <FaClock />
-              </div>
-              <h3>Hızlı Teslimat</h3>
-              <p>İstanbul içi 1 iş günü, diğer şehirlere 2-3 iş günü</p>
-            </div>
-
-            <div className="highlight-card">
-              <div className="highlight-icon">
-                <FaMapMarkerAlt />
-              </div>
-              <h3>Kargo Takibi</h3>
-              <p>SMS ve e-posta ile anlık takip imkanı</p>
-            </div>
-
-            <div className="highlight-card">
-              <div className="highlight-icon">
-                <FaMoneyBillWave />
-              </div>
-              <h3>Ücretsiz Kargo</h3>
-              <p>Belirli tutar üzeri tüm siparişlerde</p>
-            </div>
-          </div>
-
-          {/* Detailed Shipping Info */}
-          <div className="detailed-shipping">
-            <div className="shipping-card">
-              <div className="card-header">
-                <div className="card-icon">
-                  <FaTruck />
-                </div>
-                <h2>Teslimat Bilgileri</h2>
-              </div>
-              <div className="card-body">
-                <div className="info-item">
-                  <h4>Standart Teslimat</h4>
-                  <ul>
-                    <li>
-                      <span className="bullet"></span>
-                      <span>İstanbul içi <strong>1 iş günü</strong> içinde teslimat</span>
-                    </li>
-                    <li>
-                      <span className="bullet"></span>
-                      <span>Diğer şehirlere <strong>2-3 iş günü</strong> içinde teslimat</span>
-                    </li>
-                    <li>
-                      <span className="bullet"></span>
-                      <span>Hafta içi 09:00-18:00 arası teslimat</span>
-                    </li>
-                  </ul>
-                </div>
-
-                <div className="info-item">
-                  <h4>Kargo Takip</h4>
-                  <ul>
-                    <li>
-                      <span className="bullet"></span>
-                      <span>Siparişiniz kargoya verildiğinde SMS ve e-posta bilgilendirmesi</span>
-                    </li>
-                    <li>
-                      <span className="bullet"></span>
-                      <span>7/24 kargo takip numarası ile durum sorgulama</span>
-                    </li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-
-            <div className="shipping-card">
-              <div className="card-header">
-                <div className="card-icon">
-                  <FaBoxOpen />
-                </div>
-                <h2>Kargo Ücretleri</h2>
-              </div>
-              <div className="card-body">
-                <div className="shipping-table">
-                  <table>
-                    <thead>
-                      <tr>
-                        <th>Bölge</th>
-                        <th>Ücret</th>
-                        <th>Ücretsiz Kargo</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      <tr>
-                        <td>İstanbul</td>
-                        <td>9.99 TL</td>
-                        <td>150 TL+</td>
-                      </tr>
-                      <tr>
-                        <td>Marmara</td>
-                        <td>12.99 TL</td>
-                        <td>200 TL+</td>
-                      </tr>
-                      <tr>
-                        <td>Ege</td>
-                        <td>13.99 TL</td>
-                        <td>200 TL+</td>
-                      </tr>
-                      <tr>
-                        <td>Akdeniz</td>
-                        <td>14.99 TL</td>
-                        <td>250 TL+</td>
-                      </tr>
-                      <tr>
-                        <td>Diğer Bölgeler</td>
-                        <td>14.99 TL</td>
-                        <td>250 TL+</td>
-                      </tr>
-                    </tbody>
-                  </table>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* CTA Section */}
-          <div className="cta-section">
-            <div className="cta-content">
-              <div className="cta-icon">
-                <FaHeadset />
-              </div>
-              <h3>Sorularınız mı var?</h3>
-              <p>Kargo ve teslimat hakkında merak ettikleriniz için bize ulaşın</p>
-              <div className="cta-buttons">
-                <Link to="/contact" className="btn-primary">İletişime Geç</Link>
-                <Link to="/faq" className="btn-secondary">SSS</Link>
-              </div>
-            </div>
-          </div>
+        
+        <div className="support-cta">
+          <h3>Yardıma mı ihtiyacınız var?</h3>
+          <p>Teslimat veya iade ile ilgili sorularınız için bize ulaşın</p>
+          <a href="tel:+908502550645" className="info-btn">
+            <FaPhone /> 0850 255 06 45
+          </a>
         </div>
-      </section>
+        
+        <div className="info-footer">
+          <Link to="/" className="info-link">
+            <FaChevronLeft /> Ana Sayfaya Dön
+          </Link>
+        </div>
+      </div>
 
-      {/* CSS Styles */}
       <style jsx>{`
-        .shipping-page {
-          font-family: 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-          color: #333;
-          line-height: 1.6;
-        }
-        
-        .container {
-          max-width: 1200px;
-          margin: 0 auto;
-          padding: 0 20px;
-        }
-        
-        /* Hero Section */
-        .hero-section {
-          background: linear-gradient(135deg, #4b6cb7 0%, #182848 100%);
-          color: white;
-          padding: 30px 0 80px;
-          position: relative;
-          overflow: hidden;
-        }
-        
-        .hero-section::after {
-          content: '';
-          position: absolute;
-          bottom: -50px;
-          left: 0;
-          right: 0;
-          height: 100px;
-          background: white;
-          transform: skewY(-3deg);
-          z-index: 1;
-        }
-        
-        .navbar {
-          display: flex;
-          justify-content: space-between;
-          align-items: center;
-          margin-bottom: 60px;
-        }
-        
-        .logo {
+        .info-page {
+          min-height: 100vh;
           display: flex;
           align-items: center;
-          font-size: 24px;
-          font-weight: 700;
-          color: white;
-          text-decoration: none;
-        }
-        
-        .logo-icon {
-          margin-right: 10px;
-          font-size: 28px;
-        }
-        
-        .back-btn {
-          display: flex;
-          align-items: center;
-          color: white;
-          text-decoration: none;
-          font-weight: 500;
-          padding: 8px 15px;
-          border-radius: 50px;
-          transition: all 0.3s ease;
-          background: rgba(255, 255, 255, 0.1);
-        }
-        
-        .back-btn:hover {
-          background: rgba(255, 255, 255, 0.2);
-          transform: translateX(-5px);
-        }
-        
-        .back-icon {
-          margin-right: 5px;
-          font-size: 14px;
-        }
-        
-        .hero-content {
-          text-align: center;
-          position: relative;
-          z-index: 2;
-        }
-        
-        .hero-icon {
-          display: inline-flex;
           justify-content: center;
+          background-color: #f8f9fa;
+          padding: 20px;
+        }
+        
+        .info-container {
+          background: #ffffff;
+          border-radius: 10px;
+          box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+          padding: 40px;
+          width: 100%;
+          max-width: 800px;
+          box-sizing: border-box;
+        }
+        
+        .info-logo {
+          display: flex;
           align-items: center;
-          width: 80px;
-          height: 80px;
-          background: rgba(255, 255, 255, 0.2);
-          border-radius: 50%;
+          justify-content: center;
+          gap: 10px;
+          font-size: 1.5rem;
+          font-weight: bold;
+          color: #050817ff;
           margin-bottom: 20px;
-          font-size: 30px;
-          animation: pulse 2s infinite;
         }
         
-        @keyframes pulse {
-          0% { transform: scale(1); }
-          50% { transform: scale(1.1); }
-          100% { transform: scale(1); }
-        }
-        
-        .hero-content h1 {
-          font-size: 48px;
-          font-weight: 800;
-          margin-bottom: 15px;
-          text-shadow: 0 2px 4px rgba(0,0,0,0.1);
-        }
-        
-        .subtitle {
-          font-size: 20px;
-          opacity: 0.9;
-          max-width: 600px;
-          margin: 0 auto;
-        }
-        
-        /* Shipping Highlights */
-        .shipping-highlights {
-          display: grid;
-          grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-          gap: 30px;
-          margin: 60px 0;
-        }
-        
-        .highlight-card {
-          background: white;
-          border-radius: 12px;
-          padding: 30px;
+        .info-header {
           text-align: center;
-          box-shadow: 0 10px 30px rgba(0,0,0,0.05);
-          transition: transform 0.3s ease, box-shadow 0.3s ease;
+          margin-bottom: 30px;
         }
         
-        .highlight-card:hover {
-          transform: translateY(-5px);
-          box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+        .info-header h2 {
+          font-size: 1.8rem;
+          color: #2c3e50;
+          margin-bottom: 10px;
         }
         
-        .highlight-icon {
-          width: 70px;
-          height: 70px;
-          margin: 0 auto 20px;
+        .info-header p {
+          color: #7f8c8d;
+          font-size: 0.9rem;
+        }
+        
+        .section-title {
           display: flex;
           align-items: center;
-          justify-content: center;
-          background: linear-gradient(135deg, #4b6cb7 0%, #182848 100%);
-          color: white;
-          border-radius: 50%;
-          font-size: 24px;
+          gap: 10px;
+          margin: 30px 0 15px 0;
+          color: #2c3e50;
         }
         
-        .highlight-card h3 {
-          font-size: 20px;
-          margin-bottom: 10px;
-          color: #333;
+        .section-title h3 {
+          font-size: 1.3rem;
+          margin: 0;
         }
         
-        .highlight-card p {
-          color: #666;
-          font-size: 16px;
+        .payment-methods-list {
+          margin-bottom: 30px;
         }
         
-        /* Detailed Shipping */
-        .detailed-shipping {
-          display: grid;
-          grid-template-columns: 1fr;
-          gap: 30px;
-          margin: 60px 0;
-        }
-        
-        @media (min-width: 992px) {
-          .detailed-shipping {
-            grid-template-columns: 1fr 1fr;
-          }
-        }
-        
-        .shipping-card {
-          background: white;
-          border-radius: 12px;
+        .payment-method {
+          border: 1px solid #e0e0e0;
+          border-radius: 8px;
+          margin-bottom: 15px;
           overflow: hidden;
-          box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+          transition: all 0.3s ease;
+        }
+        
+        .payment-method:hover {
+          border-color: #0e1226ff;
+        }
+        
+        .payment-method.expanded {
+          border-color: #0a0d1bff;
+          box-shadow: 0 2px 8px rgba(74, 107, 255, 0.2);
+        }
+        
+        .method-header {
+          display: flex;
+          align-items: center;
+          padding: 15px 20px;
+          cursor: pointer;
+          background-color: #f8f9fa;
+        }
+        
+        .method-icon {
+          font-size: 1.5rem;
+          color: #060916ff;
+          margin-right: 15px;
+          min-width: 30px;
+        }
+        
+        .method-title {
+          flex: 1;
+        }
+        
+        .method-title h3 {
+          font-size: 1.1rem;
+          margin: 0 0 5px 0;
+          color: #2c3e50;
+        }
+        
+        .method-title p {
+          font-size: 0.85rem;
+          margin: 0;
+          color: #7f8c8d;
+        }
+        
+        .arrow-icon {
+          font-size: 1rem;
+          color: #7f8c8d;
           transition: transform 0.3s ease;
         }
         
-        .shipping-card:hover {
-          transform: translateY(-5px);
+        .arrow-icon.rotated {
+          transform: rotate(180deg);
+          color: #080c1dff;
         }
         
-        .card-header {
-          display: flex;
-          align-items: center;
-          padding: 25px;
-          background: linear-gradient(135deg, #4b6cb7 0%, #182848 100%);
-          color: white;
-        }
-        
-        .card-icon {
-          width: 50px;
-          height: 50px;
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          background: rgba(255, 255, 255, 0.2);
-          border-radius: 12px;
-          margin-right: 15px;
-          font-size: 20px;
-        }
-        
-        .card-header h2 {
-          font-size: 22px;
-          font-weight: 600;
-          margin: 0;
-        }
-        
-        .card-body {
-          padding: 25px;
-        }
-        
-        .info-item {
-          margin-bottom: 20px;
-        }
-        
-        .info-item h4 {
-          font-size: 18px;
-          margin-bottom: 15px;
-          color: #444;
-        }
-        
-        .info-item ul {
-          list-style: none;
-          padding: 0;
-          margin: 0;
-        }
-        
-        .info-item li {
-          position: relative;
-          padding-left: 30px;
-          margin-bottom: 15px;
-          color: #555;
-        }
-        
-        .bullet {
-          position: absolute;
-          left: 0;
-          top: 8px;
-          width: 12px;
-          height: 12px;
-          background: linear-gradient(135deg, #4b6cb7 0%, #182848 100%);
-          border-radius: 50%;
-        }
-        
-        /* Shipping Table */
-        .shipping-table {
-          overflow-x: auto;
-        }
-        
-        table {
-          width: 100%;
-          border-collapse: collapse;
-          margin-top: 10px;
-        }
-        
-        th, td {
-          padding: 12px 15px;
-          text-align: left;
-          border-bottom: 1px solid #eee;
-        }
-        
-        th {
-          background-color: #4b6cb7;
-          color: #fff;
-          font-weight: 500;
-        }
-        
-        tr:nth-child(even) {
-          background-color: rgba(75, 108, 183, 0.05);
-        }
-        
-        tr:hover {
-          background-color: rgba(75, 108, 183, 0.1);
-        }
-        
-        /* CTA Section */
-        .cta-section {
-          margin: 80px 0;
-        }
-        
-        .cta-content {
-          background: linear-gradient(135deg, #FF6B00 0%, #FEB47B 100%);
-          color: white;
-          padding: 50px;
-          border-radius: 12px;
-          text-align: center;
-          position: relative;
+        .method-details {
+          max-height: 0;
           overflow: hidden;
+          transition: max-height 0.3s ease;
+          padding: 0 20px;
+          background-color: #ffffff;
         }
         
-        .cta-content::before {
-          content: '';
-          position: absolute;
-          top: -50px;
-          right: -50px;
-          width: 150px;
-          height: 150px;
-          background: rgba(255, 255, 255, 0.1);
-          border-radius: 50%;
+        .payment-method.expanded .method-details {
+          max-height: 500px;
+          padding: 15px 20px;
+          border-top: 1px solid #f0f0f0;
         }
         
-        .cta-content::after {
-          content: '';
-          position: absolute;
-          bottom: -80px;
-          left: -80px;
-          width: 200px;
-          height: 200px;
-          background: rgba(255, 255, 255, 0.1);
-          border-radius: 50%;
+        .method-details ul {
+          margin: 0;
+          padding-left: 20px;
         }
         
-        .cta-icon {
-          display: inline-flex;
-          justify-content: center;
-          align-items: center;
-          width: 70px;
-          height: 70px;
-          background: rgba(255, 255, 255, 0.2);
-          border-radius: 50%;
-          margin-bottom: 20px;
-          font-size: 24px;
-          position: relative;
-          z-index: 2;
+        .method-details li {
+          margin-bottom: 8px;
+          font-size: 0.9rem;
+          color: #555;
+          line-height: 1.5;
         }
         
-        .cta-content h3 {
-          font-size: 28px;
+        .security-info-box {
+          background: rgba(10, 25, 41, 0.05);
+          border-radius: 8px;
+          padding: 20px;
+          margin: 25px 0;
+          text-align: center;
+          border: 1px solid rgba(10, 25, 41, 0.1);
+        }
+        
+        .security-icon {
+          font-size: 2rem;
+          color: #000000ff;
           margin-bottom: 10px;
-          position: relative;
-          z-index: 2;
         }
         
-        .cta-content p {
-          font-size: 18px;
-          opacity: 0.9;
-          max-width: 600px;
-          margin: 0 auto 25px;
-          position: relative;
-          z-index: 2;
+        .security-info-box h3 {
+          font-size: 1.2rem;
+          margin: 0 0 10px 0;
+          color: #2c3e50;
         }
         
-        .cta-buttons {
+        .security-info-box p {
+          font-size: 0.9rem;
+          color: #7f8c8d;
+          margin: 0;
+          line-height: 1.6;
+        }
+        
+        .payment-faq {
+          margin: 30px 0;
+        }
+        
+        .payment-faq h3 {
+          font-size: 1.2rem;
+          margin-bottom: 15px;
+          color: #2c3e50;
+          text-align: center;
+        }
+        
+        .faq-list {
+          border: 1px solid #e0e0e0;
+          border-radius: 8px;
+        }
+        
+        .faq-item {
+          padding: 15px 20px;
+          border-bottom: 1px solid #e0e0e0;
+          cursor: pointer;
+        }
+        
+        .faq-item:last-child {
+          border-bottom: none;
+        }
+        
+        .faq-item:hover {
+          background-color: #f8f9fa;
+        }
+        
+        .faq-item.active {
+          background-color: #f8f9fa;
+        }
+        
+        .faq-question {
           display: flex;
+          align-items: center;
+          justify-content: space-between;
+        }
+        
+        .faq-question h4 {
+          font-size: 0.95rem;
+          margin: 0;
+          flex: 1;
+          color: #2c3e50;
+        }
+        
+        .faq-answer {
+          max-height: 0;
+          overflow: hidden;
+          transition: max-height 0.3s ease;
+        }
+        
+        .faq-item.active .faq-answer {
+          max-height: 500px;
+          padding-top: 10px;
+        }
+        
+        .faq-answer p {
+          margin: 0;
+          font-size: 0.9rem;
+          color: #7f8c8d;
+          line-height: 1.6;
+        }
+        
+        .support-cta {
+          text-align: center;
+          padding: 20px;
+          background: rgba(10, 25, 41, 0.05);
+          border-radius: 8px;
+          margin-bottom: 25px;
+        }
+        
+        .support-cta h3 {
+          font-size: 1.1rem;
+          margin-bottom: 10px;
+          color: #2c3e50;
+        }
+        
+        .support-cta p {
+          font-size: 0.9rem;
+          color: #7f8c8d;
+          margin-bottom: 15px;
+        }
+        
+        .info-btn {
+          background: #080c1dff;
+          color: #ffffff;
+          border: none;
+          padding: 12px 25px;
+          border-radius: 5px;
+          font-size: 1rem;
+          font-weight: 500;
+          cursor: pointer;
+          transition: background-color 0.3s ease;
+          text-decoration: none;
+          display: inline-flex;
+          align-items: center;
+          gap: 8px;
+        }
+        
+        .info-btn:hover {
+          background: #060a1dff;
+        }
+        
+        .info-footer {
+          text-align: center;
+          font-size: 0.9rem;
+          color: #7f8c8d;
+        }
+        
+        .info-link {
+          color: #04091eff;
+          font-weight: 500;
+          transition: color 0.3s ease;
+          text-decoration: none;
+          display: flex;
+          align-items: center;
           justify-content: center;
-          gap: 15px;
-          position: relative;
-          z-index: 2;
+          gap: 5px;
         }
         
-        .btn-primary {
-          display: inline-block;
-          padding: 12px 30px;
-          background: white;
-          color: #FF6B00;
-          border-radius: 50px;
-          font-weight: 600;
-          text-decoration: none;
-          transition: all 0.3s ease;
+        .info-link:hover {
+          color: #02040dff;
+          text-decoration: underline;
         }
         
-        .btn-primary:hover {
-          transform: translateY(-3px);
-          box-shadow: 0 5px 15px rgba(0,0,0,0.1);
-        }
-        
-        .btn-secondary {
-          display: inline-block;
-          padding: 12px 30px;
-          background: transparent;
-          color: white;
-          border: 2px solid white;
-          border-radius: 50px;
-          font-weight: 600;
-          text-decoration: none;
-          transition: all 0.3s ease;
-        }
-        
-        .btn-secondary:hover {
-          background: rgba(255, 255, 255, 0.1);
-          transform: translateY(-3px);
-          box-shadow: 0 5px 15px rgba(0,0,0,0.1);
-        }
-        
-        /* Responsive Adjustments */
         @media (max-width: 768px) {
-          .hero-content h1 {
-            font-size: 36px;
+          .info-container {
+            padding: 25px 20px;
           }
           
-          .subtitle {
-            font-size: 18px;
+          .info-header h2 {
+            font-size: 1.5rem;
           }
           
-          .shipping-highlights {
-            grid-template-columns: 1fr;
+          .method-header {
+            padding: 12px 15px;
           }
           
-          .cta-buttons {
-            flex-direction: column;
-            align-items: center;
+          .section-title h3 {
+            font-size: 1.1rem;
+          }
+        }
+        
+        @media (max-width: 576px) {
+          .info-header h2 {
+            font-size: 1.3rem;
           }
           
-          .btn-primary, .btn-secondary {
-            width: 100%;
-            max-width: 250px;
-            text-align: center;
+          .method-title h3 {
+            font-size: 1rem;
           }
         }
       `}</style>

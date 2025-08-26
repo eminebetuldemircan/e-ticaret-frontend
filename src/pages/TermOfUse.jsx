@@ -1,443 +1,545 @@
-import React from 'react';
-import { FaChevronLeft, FaShoppingBag, FaFileContract, FaExclamationTriangle, FaBalanceScale, FaGavel } from 'react-icons/fa';
+import React, { useState } from 'react';
+import { 
+  FaChevronLeft,
+  FaShoppingBag,
+  FaFileContract,
+  FaUserShield,
+  FaBalanceScale,
+  FaShieldAlt,
+  FaQuestionCircle,
+  FaPhone,
+  FaChevronDown
+} from 'react-icons/fa';
 import { Link } from 'react-router-dom';
 
 const TermsOfUse = () => {
-  return (
-    <div className="terms-page">
-      {/* Hero Banner */}
-      <section className="hero-banner">
-        <div className="container">
-          <nav className="page-nav">
-            <Link to="/" className="logo">
-              <FaShoppingBag className="icon" />
-              <span>ModernMağaza</span>
-            </Link>
-            <Link to="/" className="back-button">
-              <FaChevronLeft className="icon" />
-              <span>Ana Sayfa</span>
-            </Link>
-          </nav>
+  const [expandedCard, setExpandedCard] = useState(null);
 
-          <div className="hero-content">
-            <div className="hero-icon">
-              <FaFileContract />
+  const termsSections = [
+    {
+      id: 'general-terms',
+      title: 'Genel Koşullar',
+      icon: <FaFileContract />,
+      description: 'Site kullanımına ilişkin genel kurallar',
+      details: [
+        "Bu siteyi kullanarak aşağıdaki koşulları kabul etmiş sayılırsınız",
+        "18 yaşından küçüklerin siteyi kullanması yasaktır",
+        "Site içeriğinin izinsiz kopyalanması ve kullanılması yasaktır",
+        "Kullanıcılar kendi güvenlik bilgilerinden sorumludur"
+      ]
+    },
+    {
+      id: 'user-responsibilities',
+      title: 'Kullanıcı Yükümlülükleri',
+      icon: <FaUserShield />,
+      description: 'Kullanıcıların uyması gereken kurallar',
+      details: [
+        "Yanlış, eksik veya yanıltıcı bilgi vermek yasaktır",
+        "Siteyi yasa dışı amaçlarla kullanamazsınız",
+        "Diğer kullanıcıların deneyimini olumsuz etkileyecek davranışlar yasaktır",
+        "Sistemin işleyişine müdahale etmek kesinlikle yasaktır"
+      ]
+    },
+    {
+      id: 'intellectual-property',
+      title: 'Fikri Mülkiyet',
+      icon: <FaBalanceScale />,
+      description: 'Telif hakları ve kullanım izinleri',
+      details: [
+        "Sitedeki tüm içerik ve materyaller Modern Mağaza'ya aittir",
+        "Ticari amaçlı kopyalama, dağıtma veya sergileme yasaktır",
+        "Marka, logo ve ticari bilgilerin izinsiz kullanımı yasaktır",
+        "İzin alınarak yapılan kullanımlarda kaynak belirtme zorunludur"
+      ]
+    }
+  ];
+
+  const faqItems = [
+    {
+      question: "Hesabımın güvenliğini nasıl sağlayabilirim?",
+      answer: "Şifrenizi düzenli aralıklarla değiştirmeli, başkalarıyla paylaşmamalı ve güçlü bir şifre oluşturmalısınız. Şüpheli bir durumda hemen müşteri hizmetlerine başvurmalısınız."
+    },
+    {
+      question: "Kullanım koşullarında değişiklik yapılabilir mi?",
+      answer: "Evet, site yönetimi gerekli gördüğünde kullanım koşullarını güncelleyebilir. Değişiklikler sitede yayınlandığında geçerli sayılır. Önemli değişiklikler e-posta ile bildirilebilir."
+    },
+    {
+      question: "Koşulları ihlal edersem ne olur?",
+      answer: "Kullanım koşullarının ihlali durumunda hesabınız askıya alınabilir veya tamamen kapatılabilir. Yasal işlem başlatma hakkımız saklıdır."
+    }
+  ];
+
+  const toggleCard = (id) => {
+    setExpandedCard(expandedCard === id ? null : id);
+  };
+
+  return (
+    <div className="info-page">
+      <div className="info-container">
+        <div className="info-logo">
+          <FaShoppingBag /> <span>Modern Mağaza</span>
+        </div>
+        
+        <div className="info-header">
+          <h2>Kullanım Koşulları</h2>
+          <p>Sitemizi kullanmadan önce lütfen bu koşulları okuyun</p>
+        </div>
+        
+        <div className="security-info-box">
+          <FaShieldAlt className="security-icon" />
+          <h3>Önemli Uyarı</h3>
+          <p>Bu siteyi kullanarak aşağıdaki kullanım koşullarını kabul etmiş sayılırsınız. Koşulları kabul etmiyorsanız lütfen siteyi kullanmayınız.</p>
+        </div>
+        
+        <div className="payment-methods-list">
+          {termsSections.map(method => (
+            <div 
+              key={method.id} 
+              className={`payment-method ${expandedCard === method.id ? 'expanded' : ''}`}
+              onClick={() => toggleCard(method.id)}
+            >
+              <div className="method-header">
+                <span className="method-icon">{method.icon}</span>
+                <div className="method-title">
+                  <h3>{method.title}</h3>
+                  <p>{method.description}</p>
+                </div>
+                <FaChevronDown className={`arrow-icon ${expandedCard === method.id ? 'rotated' : ''}`} />
+              </div>
+              
+              <div className="method-details">
+                <ul>
+                  {method.details.map((detail, index) => (
+                    <li key={index}>{detail}</li>
+                  ))}
+                </ul>
+              </div>
             </div>
-            <h1>Kullanım Koşulları</h1>
-            <p className="subtitle">ModernMağaza platformunu kullanmadan önce lütfen bu koşulları okuyunuz</p>
+          ))}
+        </div>
+        
+        <div className="policy-details">
+          <h3 className="policy-title">Ek Hükümler</h3>
+          <div className="policy-section">
+            <h4>1. Hizmetlerin Sağlanması</h4>
+            <p>
+              Modern Mağaza, kullanıcılarına çeşitli ürün ve hizmetler sunar. Bu hizmetlerin kapsamı ve niteliği site yönetimi tarafından belirlenir ve değiştirilebilir. Kullanıcılar, hizmetlerden yararlanırken belirtilen kurallara uymakla yükümlüdür.
+            </p>
+          </div>
+          
+          <div className="policy-section">
+            <h4>2. Sorumluluklar</h4>
+            <p>
+              Modern Mağaza, kullanıcıların site üzerindeki eylemlerinden sorumlu değildir. Kullanıcılar, kendi hesapları üzerinden yapılan tüm işlemlerden sorumludur. Site yönetimi, teknik aksaklıklar nedeniyle oluşabilecek sorunlardan dolayı sorumluluk kabul etmez.
+            </p>
+          </div>
+          
+          <div className="policy-section">
+            <h4>3. Gizlilik</h4>
+            <p>
+              Kullanıcı bilgilerinin korunması ve kullanımı Gizlilik Politikamızda belirtilen şartlara tabidir. Siteyi kullanarak Gizlilik Politikamızı da kabul etmiş sayılırsınız.
+            </p>
+          </div>
+          
+          <div className="policy-section">
+            <h4>4. Değişiklikler</h4>
+            <p>
+              Modern Mağaza, kullanım koşullarını dilediği zaman değiştirme hakkını saklı tutar. Değişiklikler sitede yayınlandığı anda yürürlüğe girer. Kullanıcıların değişikliklerden haberdar olmak için bu sayfayı düzenli olarak kontrol etmeleri önerilir.
+            </p>
+          </div>
+          
+          <div className="policy-section">
+            <h4>5. Uygulanacak Hukuk</h4>
+            <p>
+              Bu kullanım koşulları Türkiye Cumhuriyeti yasalarına tabidir. Herhangi bir uyuşmazlık durumunda İstanbul Mahkemeleri ve İcra Daireleri yetkilidir.
+            </p>
+            <p className="policy-date">
+              Son güncellenme tarihi: 15 Haziran 2023
+            </p>
           </div>
         </div>
-      </section>
-
-      {/* Main Content */}
-      <main className="main-content">
-        <div className="container">
-          {/* Terms Content */}
-          <section className="terms-content">
-            <div className="section-header">
-              <h2>Kullanım Şartları ve Koşulları</h2>
-              <p className="section-description">
-                ModernMağaza web sitesi ve mobil uygulamasını kullanmadan önce aşağıdaki kullanım koşullarını
-                dikkatlice okumanızı rica ederiz.
-              </p>
-            </div>
-
-            <div className="terms-features">
-              <div className="feature-card">
-                <div className="feature-icon">
-                  <FaExclamationTriangle />
+        
+        <div className="payment-faq">
+          <h3>Sıkça Sorulan Sorular</h3>
+          <div className="faq-list">
+            {faqItems.map((item, index) => (
+              <div 
+                key={index} 
+                className={`faq-item ${expandedCard === `faq-${index}` ? 'active' : ''}`}
+                onClick={() => toggleCard(`faq-${index}`)}
+              >
+                <div className="faq-question">
+                  <h4>{item.question}</h4>
+                  <FaChevronDown className="arrow-icon" />
                 </div>
-                <h3>Genel Hükümler</h3>
-                <p>
-                  Bu siteyi kullanarak, aşağıda belirtilen şartlar ve koşulları kabul etmiş sayılırsınız.
-                  ModernMağaza, bu koşullarda dilediği zaman değişiklik yapma hakkını saklı tutar.
-                </p>
-              </div>
-              
-              <div className="feature-card">
-                <div className="feature-icon">
-                  <FaBalanceScale />
+                <div className="faq-answer">
+                  <p>{item.answer}</p>
                 </div>
-                <h3>Hesap Sorumluluğu</h3>
-                <p>
-                  Kullanıcı hesabınızın güvenliğinden siz sorumlusunuz. Şifrenizi paylaşmayınız.
-                  Hesabınız üzerinden yapılan tüm işlemlerden siz sorumlu olacaksınız.
-                </p>
               </div>
-              
-              <div className="feature-card">
-                <div className="feature-icon">
-                  <FaGavel />
-                </div>
-                <h3>Yasal Yükümlülükler</h3>
-                <p>
-                  Siteyi yasa dışı amaçlarla kullanamazsınız. Telif hakkı, ticari marka ve diğer
-                  fikri mülkiyet haklarına saygı göstermek kullanıcının yükümlülüğündedir.
-                </p>
-              </div>
-            </div>
-
-            {/* Terms Details */}
-            <div className="terms-details">
-              <h3 className="terms-title">Detaylı Kullanım Koşulları</h3>
-              
-              <div className="terms-section">
-                <h4>1. Kapsam ve Kabul</h4>
-                <p>
-                  ModernMağaza web sitesi ve mobil uygulaması ("Platform") üzerinden sunulan tüm hizmetlerin
-                  kullanımı, aşağıda belirtilen şartlara tabidir. Platformu kullanan her kullanıcı ("Kullanıcı"),
-                  bu şartları okumuş, anlamış ve kabul etmiş sayılır.
-                </p>
-              </div>
-              
-              <div className="terms-section">
-                <h4>2. Hizmetlerin Kullanımı</h4>
-                <p>
-                  Platform, kullanıcıların çeşitli ürün ve hizmetleri satın alabileceği bir e-ticaret ortamı sunar.
-                  ModernMağaza, önceden bildirimde bulunmaksızın hizmetlerin içeriğini değiştirme veya hizmetleri
-                  durdurma hakkını saklı tutar.
-                </p>
-                <ul className="terms-list">
-                  <li>18 yaşından küçükler platformu yasal velilerinin gözetiminde kullanmalıdır</li>
-                  <li>Yanıltıcı veya yanlış bilgi girişi yapılamaz</li>
-                  <li>Sistemin işleyişini bozacak eylemlerde bulunulamaz</li>
-                </ul>
-              </div>
-              
-              <div className="terms-section">
-                <h4>3. Fikri Mülkiyet Hakları</h4>
-                <p>
-                  Platformda yer alan tüm içerikler (metin, görsel, logo, yazılım vb.) ModernMağaza'nın
-                  ve/veya tedarikçilerinin mülkiyetindedir. İzinsiz kopyalama, dağıtma veya kullanım yasaktır.
-                </p>
-              </div>
-              
-              <div className="terms-section">
-                <h4>4. Sorumluluklar ve Kısıtlamalar</h4>
-                <p>
-                  ModernMağaza, platformun kesintisiz ve hatasız çalışacağını garanti etmez. Kullanıcılar,
-                  platformu kendi riskleriyle kullanırlar. ModernMağaza, dolaylı zararlardan sorumlu tutulamaz.
-                </p>
-                <p>
-                  Kullanıcılar aşağıdaki eylemlerde bulunamaz:
-                </p>
-                <ul className="terms-list">
-                  <li>Yasa dışı içerik paylaşmak</li>
-                  <li>Virüs veya zararlı yazılım yaymak</li>
-                  <li>Diğer kullanıcıların bilgilerine izinsiz erişmek</li>
-                  <li>Platformun işleyişini bozmak</li>
-                </ul>
-              </div>
-              
-              <div className="terms-section">
-                <h4>5. Değişiklikler ve Güncellemeler</h4>
-                <p>
-                  ModernMağaza, bu kullanım koşullarını dilediği zaman değiştirme hakkını saklı tutar.
-                  Güncel koşullar her zaman platform üzerinde yayınlanacak olup, değişiklikler yayınlandığı
-                  tarihte geçerli olacaktır.
-                </p>
-              </div>
-              
-              <div className="terms-section">
-                <h4>6. Uygulanacak Hukuk ve Yetki</h4>
-                <p>
-                  Bu kullanım koşulları Türkiye Cumhuriyeti hukukuna tabidir. ModernMağaza ile kullanıcılar
-                  arasında doğabilecek uyuşmazlıklarda İstanbul Mahkemeleri ve İcra Daireleri yetkilidir.
-                </p>
-                <p className="terms-date">
-                  Son güncellenme tarihi: 15 Haziran 2025
-                </p>
-              </div>
-            </div>
-          </section>
+            ))}
+          </div>
         </div>
-      </main>
+        
+        <div className="support-cta">
+          <h3>Yardıma mı ihtiyacınız var?</h3>
+          <p>Kullanım koşullarıyla ilgili sorularınız için bize ulaşın</p>
+          <a href="tel:+908502550645" className="info-btn">
+            <FaPhone /> 0850 255 06 45
+          </a>
+        </div>
+        
+        <div className="info-footer">
+          <Link to="/" className="info-link">
+            <FaChevronLeft /> Ana Sayfaya Dön
+          </Link>
+        </div>
+      </div>
 
-      {/* CSS Styles */}
       <style jsx>{`
-        .terms-page {
-          font-family: 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-          color: #2d3748;
-          line-height: 1.6;
-        }
-        
-        .container {
-          max-width: 1200px;
-          margin: 0 auto;
-          padding: 0 20px;
-        }
-        
-        /* Hero Banner Styles */
-        .hero-banner {
-          background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
-          color: white;
-          padding: 20px 0 100px;
-          position: relative;
-          overflow: hidden;
-        }
-        
-        .hero-banner::after {
-          content: '';
-          position: absolute;
-          bottom: -50px;
-          left: 0;
-          right: 0;
-          height: 100px;
-          background: white;
-          transform: skewY(-3deg);
-          z-index: 1;
-        }
-        
-        .page-nav {
-          display: flex;
-          justify-content: space-between;
-          align-items: center;
-          padding: 15px 0;
-          margin-bottom: 40px;
-        }
-        
-        .logo {
+        .info-page {
+          min-height: 100vh;
           display: flex;
           align-items: center;
-          font-size: 24px;
-          font-weight: 700;
-          color: white;
-          text-decoration: none;
-        }
-        
-        .logo .icon {
-          margin-right: 10px;
-          font-size: 28px;
-        }
-        
-        .back-button {
-          display: flex;
-          align-items: center;
-          color: white;
-          text-decoration: none;
-          font-weight: 500;
-          padding: 10px 20px;
-          border-radius: 50px;
-          transition: all 0.3s ease;
-          background: rgba(255, 255, 255, 0.15);
-        }
-        
-        .back-button:hover {
-          background: rgba(255, 255, 255, 0.25);
-        }
-        
-        .back-button .icon {
-          margin-right: 8px;
-          font-size: 16px;
-        }
-        
-        .hero-content {
-          text-align: center;
-          padding: 40px 0;
-          position: relative;
-          z-index: 2;
-        }
-        
-        .hero-icon {
-          display: inline-flex;
           justify-content: center;
-          align-items: center;
-          width: 80px;
-          height: 80px;
-          background: rgba(255, 255, 255, 0.2);
-          border-radius: 50%;
-          margin-bottom: 25px;
-          font-size: 32px;
+          background-color: #f8f9fa;
+          padding: 20px;
         }
         
-        .hero-content h1 {
-          font-size: 42px;
-          font-weight: 800;
-          margin-bottom: 15px;
-          line-height: 1.2;
-        }
-        
-        .subtitle {
-          font-size: 20px;
-          opacity: 0.9;
-          max-width: 600px;
-          margin: 0 auto;
-          font-weight: 300;
-        }
-        
-        /* Main Content Styles */
-        .main-content {
-          padding: 80px 0;
-          background: white;
-          position: relative;
-          z-index: 2;
-        }
-        
-        .section-header {
-          text-align: center;
-          margin-bottom: 60px;
+        .info-container {
+          background: #ffffff;
+          border-radius: 10px;
+          box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+          padding: 40px;
+          width: 100%;
           max-width: 800px;
-          margin-left: auto;
-          margin-right: auto;
+          box-sizing: border-box;
         }
         
-        .section-header h2 {
-          font-size: 36px;
-          font-weight: 700;
-          margin-bottom: 15px;
-          color: #2d3748;
-          position: relative;
-          display: inline-block;
-        }
-        
-        .section-header h2::after {
-          content: '';
-          position: absolute;
-          bottom: -10px;
-          left: 50%;
-          transform: translateX(-50%);
-          width: 80px;
-          height: 4px;
-          background: linear-gradient(to right, #6a11cb, #2575fc);
-          border-radius: 2px;
-        }
-        
-        .section-description {
-          font-size: 18px;
-          color: #4a5568;
-          line-height: 1.8;
-        }
-        
-        /* Terms Features Styles */
-        .terms-features {
-          display: grid;
-          grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-          gap: 30px;
-          margin: 60px 0;
-        }
-        
-        .feature-card {
-          background: white;
-          border-radius: 12px;
-          padding: 40px 30px;
-          box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
-          border: 1px solid #edf2f7;
-          transition: transform 0.3s ease, box-shadow 0.3s ease;
-        }
-        
-        .feature-card:hover {
-          transform: translateY(-5px);
-          box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
-        }
-        
-        .feature-icon {
-          width: 70px;
-          height: 70px;
-          margin: 0 auto 25px;
+        .info-logo {
           display: flex;
           align-items: center;
           justify-content: center;
-          background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
-          color: white;
-          border-radius: 50%;
-          font-size: 30px;
+          gap: 10px;
+          font-size: 1.5rem;
+          font-weight: bold;
+          color: #050817ff;
+          margin-bottom: 20px;
         }
         
-        .feature-card h3 {
-          font-size: 22px;
-          margin-bottom: 15px;
-          color: #2d3748;
+        .info-header {
           text-align: center;
+          margin-bottom: 30px;
         }
         
-        .feature-card p {
-          color: #4a5568;
-          font-size: 16px;
-          line-height: 1.7;
-        }
-        
-        /* Terms Details Styles */
-        .terms-details {
-          max-width: 900px;
-          margin: 80px auto 0;
-        }
-        
-        .terms-title {
-          font-size: 28px;
-          margin-bottom: 40px;
-          color: #2d3748;
-          text-align: center;
-          position: relative;
-        }
-        
-        .terms-title::after {
-          content: '';
-          position: absolute;
-          bottom: -15px;
-          left: 50%;
-          transform: translateX(-50%);
-          width: 100px;
-          height: 4px;
-          background: linear-gradient(to right, #6a11cb, #2575fc);
-          border-radius: 2px;
-        }
-        
-        .terms-section {
-          margin-bottom: 40px;
-        }
-        
-        .terms-section h4 {
-          font-size: 20px;
-          margin-bottom: 15px;
-          color: #2d3748;
-        }
-        
-        .terms-section p {
-          color: #4a5568;
-          font-size: 16px;
-          line-height: 1.8;
-          margin-bottom: 15px;
-        }
-        
-        .terms-list {
-          margin: 20px 0;
-          padding-left: 20px;
-          color: #4a5568;
-        }
-        
-        .terms-list li {
+        .info-header h2 {
+          font-size: 1.8rem;
+          color: #2c3e50;
           margin-bottom: 10px;
         }
         
-        .terms-date {
+        .info-header p {
+          color: #7f8c8d;
+          font-size: 0.9rem;
+        }
+        
+        .security-info-box {
+          background: rgba(10, 25, 41, 0.05);
+          border-radius: 8px;
+          padding: 20px;
+          margin: 25px 0;
+          text-align: center;
+          border: 1px solid rgba(10, 25, 41, 0.1);
+        }
+        
+        .security-icon {
+          font-size: 2rem;
+          color: #000000ff;
+          margin-bottom: 10px;
+        }
+        
+        .security-info-box h3 {
+          font-size: 1.2rem;
+          margin: 0 0 10px 0;
+          color: #2c3e50;
+        }
+        
+        .security-info-box p {
+          font-size: 0.9rem;
+          color: #7f8c8d;
+          margin: 0;
+          line-height: 1.6;
+        }
+        
+        .payment-methods-list {
+          margin-bottom: 30px;
+        }
+        
+        .payment-method {
+          border: 1px solid #e0e0e0;
+          border-radius: 8px;
+          margin-bottom: 15px;
+          overflow: hidden;
+          transition: all 0.3s ease;
+        }
+        
+        .payment-method:hover {
+          border-color: #0e1226ff;
+        }
+        
+        .payment-method.expanded {
+          border-color: #0a0d1bff;
+          box-shadow: 0 2px 8px rgba(74, 107, 255, 0.2);
+        }
+        
+        .method-header {
+          display: flex;
+          align-items: center;
+          padding: 15px 20px;
+          cursor: pointer;
+          background-color: #f8f9fa;
+        }
+        
+        .method-icon {
+          font-size: 1.5rem;
+          color: #060916ff;
+          margin-right: 15px;
+          min-width: 30px;
+        }
+        
+        .method-title {
+          flex: 1;
+        }
+        
+        .method-title h3 {
+          font-size: 1.1rem;
+          margin: 0 0 5px 0;
+          color: #2c3e50;
+        }
+        
+        .method-title p {
+          font-size: 0.85rem;
+          margin: 0;
+          color: #7f8c8d;
+        }
+        
+        .arrow-icon {
+          font-size: 1rem;
+          color: #7f8c8d;
+          transition: transform 0.3s ease;
+        }
+        
+        .arrow-icon.rotated {
+          transform: rotate(180deg);
+          color: #080c1dff;
+        }
+        
+        .method-details {
+          max-height: 0;
+          overflow: hidden;
+          transition: max-height 0.3s ease;
+          padding: 0 20px;
+          background-color: #ffffff;
+        }
+        
+        .payment-method.expanded .method-details {
+          max-height: 500px;
+          padding: 15px 20px;
+          border-top: 1px solid #f0f0f0;
+        }
+        
+        .method-details ul {
+          margin: 0;
+          padding-left: 20px;
+        }
+        
+        .method-details li {
+          margin-bottom: 8px;
+          font-size: 0.9rem;
+          color: #555;
+          line-height: 1.5;
+        }
+        
+        .policy-details {
+          margin: 40px 0;
+        }
+        
+        .policy-title {
+          font-size: 1.3rem;
+          margin-bottom: 20px;
+          color: #2c3e50;
+          text-align: center;
+        }
+        
+        .policy-section {
+          margin-bottom: 25px;
+        }
+        
+        .policy-section h4 {
+          font-size: 1rem;
+          margin-bottom: 10px;
+          color: #2c3e50;
+        }
+        
+        .policy-section p {
+          font-size: 0.9rem;
+          color: #555;
+          line-height: 1.6;
+          margin-bottom: 15px;
+        }
+        
+        .policy-date {
           font-style: italic;
           color: #718096;
         }
         
-        /* Responsive Styles */
+        .payment-faq {
+          margin: 30px 0;
+        }
+        
+        .payment-faq h3 {
+          font-size: 1.2rem;
+          margin-bottom: 15px;
+          color: #2c3e50;
+          text-align: center;
+        }
+        
+        .faq-list {
+          border: 1px solid #e0e0e0;
+          border-radius: 8px;
+        }
+        
+        .faq-item {
+          padding: 15px 20px;
+          border-bottom: 1px solid #e0e0e0;
+          cursor: pointer;
+        }
+        
+        .faq-item:last-child {
+          border-bottom: none;
+        }
+        
+        .faq-item:hover {
+          background-color: #f8f9fa;
+        }
+        
+        .faq-item.active {
+          background-color: #f8f9fa;
+        }
+        
+        .faq-question {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+        }
+        
+        .faq-question h4 {
+          font-size: 0.95rem;
+          margin: 0;
+          flex: 1;
+          color: #2c3e50;
+        }
+        
+        .faq-answer {
+          max-height: 0;
+          overflow: hidden;
+          transition: max-height 0.3s ease;
+        }
+        
+        .faq-item.active .faq-answer {
+          max-height: 500px;
+          padding-top: 10px;
+        }
+        
+        .faq-answer p {
+          margin: 0;
+          font-size: 0.9rem;
+          color: #7f8c8d;
+          line-height: 1.6;
+        }
+        
+        .support-cta {
+          text-align: center;
+          padding: 20px;
+          background: rgba(10, 25, 41, 0.05);
+          border-radius: 8px;
+          margin-bottom: 25px;
+        }
+        
+        .support-cta h3 {
+          font-size: 1.1rem;
+          margin-bottom: 10px;
+          color: #2c3e50;
+        }
+        
+        .support-cta p {
+          font-size: 0.9rem;
+          color: #7f8c8d;
+          margin-bottom: 15px;
+        }
+        
+        .info-btn {
+          background: #080c1dff;
+          color: #ffffff;
+          border: none;
+          padding: 12px 25px;
+          border-radius: 5px;
+          font-size: 1rem;
+          font-weight: 500;
+          cursor: pointer;
+          transition: background-color 0.3s ease;
+          text-decoration: none;
+          display: inline-flex;
+          align-items: center;
+          gap: 8px;
+        }
+        
+        .info-btn:hover {
+          background: #060a1dff;
+        }
+        
+        .info-footer {
+          text-align: center;
+          font-size: 0.9rem;
+          color: #7f8c8d;
+        }
+        
+        .info-link {
+          color: #04091eff;
+          font-weight: 500;
+          transition: color 0.3s ease;
+          text-decoration: none;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          gap: 5px;
+        }
+        
+        .info-link:hover {
+          color: #02040dff;
+          text-decoration: underline;
+        }
+        
         @media (max-width: 768px) {
-          .hero-content h1 {
-            font-size: 32px;
+          .info-container {
+            padding: 25px 20px;
           }
           
-          .subtitle {
-            font-size: 18px;
+          .info-header h2 {
+            font-size: 1.5rem;
           }
           
-          .section-header h2 {
-            font-size: 28px;
+          .method-header {
+            padding: 12px 15px;
+          }
+        }
+        
+        @media (max-width: 576px) {
+          .info-header h2 {
+            font-size: 1.3rem;
           }
           
-          .terms-features {
-            grid-template-columns: 1fr;
-          }
-          
-          .feature-card {
-            padding: 30px 20px;
-          }
-          
-          .terms-title {
-            font-size: 24px;
+          .method-title h3 {
+            font-size: 1rem;
           }
         }
       `}</style>
